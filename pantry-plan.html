@@ -466,6 +466,7 @@ function makeTiers(items, a, scene){
   }
   const tiers=[{c:"free",t:"Free fix · $0",p:free},{c:"mid",t:"$20 fix",p:mid},{c:"full",t:"Full set · under $60",p:full}];
   if(a.budget==="free") return tiers.slice(0,1); // $0 budget: free fix only, no paid suggestions
+  if(a.budget==="mid") return tiers.slice(0,2);
   return tiers;
 }
 function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
