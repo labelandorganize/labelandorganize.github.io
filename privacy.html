@@ -10,13 +10,14 @@
 <li>Your browser shrinks the photo before anything is sent.</li>
 <li>The smaller photo travels once, over a secure connection, to our server (hosted by Cloudflare).</li>
 <li>The server passes it to our AI provider (Groq) to describe what is on the shelf, then sends your plan back.</li>
-<li>We never store it, never save it to a database, never show it to anyone, and never use it for anything else (zero data retention is on).</li>
+<li>We never store it, never save it to a database, never show it to anyone, and never use it for anything else (zero data retention is on). The only copy that lasts longer is the one your own browser keeps for the before-and-after card, explained below.</li>
 <li>Groq does not use photos sent through this kind of connection to train its models.</li>
 </ul>
 <p>If you add an optional "after" photo, it never leaves your device at all. It is only used in your browser to draw your before-and-after plan card.</p>
+<p>To make that possible, your browser keeps a copy of your before photo in its own storage on your device. It never travels again, it is only used to draw your before-and-after card, and it deletes itself after 7 days. You can remove it any time with the "Forget my before photo" link on the tool page.</p>
 
 <h2>What we count</h2>
-<p>We keep anonymous daily counts, like how many plans were made in a day, so we can keep the tool free and within its daily limit. These counts carry no name, no photo, and no way to identify you. Your browser also remembers on your own device whether you have visited before, so we can count returning visitors. To keep the tool free for everyone, your browser also creates a random anonymous ID that counts your free plans (3 per day). The ID is made up, contains nothing about you, and we only ever store a scrambled copy of it. Nothing else is remembered.</p>
+<p>We keep anonymous daily counts, like how many plans were made in a day, so we can keep the tool free and within its daily limit. These counts carry no name, no photo, and no way to identify you. Your browser also keeps two small anonymous markers on your own device: one notes that you have visited before, and one is a random code so each visitor gets 3 free plans a day. That code reaches our server only as a scrambled count, never as the code itself. Nothing else is remembered.</p>
 
 <h2>The rest of the site</h2>
 <p>The guides on this site are plain pages. Reading them sends the usual technical request any website receives (your browser asking for the page), and that is all. Photos on this site are AI-generated illustrations. Some pages may contain affiliate links. If you buy through one, the site may earn a commission at no extra cost to you.</p>
