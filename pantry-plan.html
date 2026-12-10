@@ -115,6 +115,7 @@ canvas{display:none}
 <div class="hint">Takes about 15 seconds. No email, no account.</div>
 <div class="msg err" id="err"></div>
 <div class="msg cap" id="cap">Today's free photo plans are all used up. Come back tomorrow for the full version, or <a id="cap-fb">build a plan from your answers only</a> (no photo needed).</div>
+<div class="msg cap" id="vcap">You've used today's 3 free plans. Come back tomorrow for fresh ones, or <a id="vcap-fb">build a plan from your answers only</a> (no photo needed).</div>
 </div></section>
 
 <section id="s3" style="display:none"><div class="steplabel"><span class="n">3</span><h2>Today's 20 minutes</h2></div>
@@ -159,6 +160,13 @@ let afterData = null;      // resized dataURL of after photo
 let lastPlan = null;       // plan object
 let lastScene = null;      // scene facts from AI (or null for answers-only)
 const $ = id => document.getElementById(id);
+
+/* ===== anonymous visitor ID: random, lives only in this browser, counts only ===== */
+let VID = null;
+try{
+  VID = localStorage.getItem("lo_pp_vid");
+  if(!VID){ VID = (crypto.randomUUID ? crypto.randomUUID() : "v" + Date.now() + Math.random().toString(36).slice(2)); localStorage.setItem("lo_pp_vid", VID); }
+}catch(e){}
 
 /* ===== analytics beacon ===== */
 function ev(type){ try{
@@ -205,14 +213,19 @@ $("file2").addEventListener("change", e=>{
 
 /* ===== build plan request ===== */
 $("go").addEventListener("click", async ()=>{
-  $("err").style.display="none"; $("cap").style.display="none";
+  $("err").style.display="none"; $("cap").style.display="none"; $("vcap").style.display="none";
   if(!photoData){ showErr("Add a photo of your shelf first. That's what makes the plan yours."); return; }
   const btn = $("go"); btn.disabled = true;
   btn.innerHTML = '<span class="spin"></span>Looking at your shelf…';
   try{
-    const res = await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+    const res = await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json", "x-visitor-id": VID || ""},
       body: JSON.stringify({image:photoData, household:answer("household"), annoyance:answer("annoyance"), budget:answer("budget")})});
-    if(res.status === 429){ $("cap").style.display="block"; btn.disabled=false; btn.textContent="Build my 20-minute plan"; return; }
+    if(res.status === 429){
+      let code = ""; try{ code = (await res.json()).error || ""; }catch(e){}
+      $(code === "visitor_limit" ? "vcap" : "cap").style.display="block";
+      ev(code === "visitor_limit" ? "plan_vlimit" : "plan_cap");
+      btn.disabled=false; btn.textContent="Build my 20-minute plan"; return;
+    }
     if(!res.ok) throw new Error("bad");
     const scene = await res.json();
     if(scene && scene.pantry === false){ ev("plan_refused"); showErr("That photo does not look like a shelf, cabinet, closet, or storage space. Snap the spot you want to tackle and try again."); btn.disabled=false; btn.textContent="Build my 20-minute plan"; return; }
@@ -222,6 +235,7 @@ $("go").addEventListener("click", async ()=>{
   btn.disabled=false; btn.textContent="Build my 20-minute plan";
 });
 $("cap-fb").addEventListener("click", ()=>{ ev("plan_fallback"); buildAndShow(null); });
+$("vcap-fb").addEventListener("click", ()=>{ ev("plan_fallback"); buildAndShow(null); });
 function showErr(t){ const m=$("err"); m.textContent=t; m.style.display="block"; }
 
 /* ===== plan engine: scene facts + answers -> plan ===== */
