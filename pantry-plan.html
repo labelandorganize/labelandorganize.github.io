@@ -3,98 +3,111 @@
 <meta name="description" content="Add one photo of your pantry, closet, bathroom, or any messy shelf and get a simple 20-minute organizing plan for today. Free, private, no account.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="img/favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://labelandorganize.github.io/pantry-plan.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"20-Minute Organizing Plan","url":"https://labelandorganize.github.io/pantry-plan.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en-US"}</script>
 <style>
-:root{--cream:#f7f1e6;--cream2:#fbf8f3;--teal:#1f4f49;--teal2:#2f6f62;--teal-soft:#e8f0ec;--terra:#c05f3e;--terra-soft:#f6e3d9;--ink:#26302e;--ink2:#5b6663;--line:#e4dfd6}
+:root{--cream:#f8f1e4;--cream2:#fdfaf4;--teal:#1f4b44;--teal2:#33705f;--teal-soft:#e9f1ec;--terra:#c36444;--terra-soft:#f8e7da;--ink:#2b3330;--ink2:#66736d;--line:#eae1d1;--shadow:0 1px 2px rgba(74,60,36,.05),0 10px 30px rgba(74,60,36,.06);--shadow-sm:0 1px 2px rgba(74,60,36,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream2);color:var(--ink);line-height:1.6}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream2);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{background:#fff;border-bottom:1px solid var(--line)}
-.nav{display:flex;flex-wrap:wrap;row-gap:8px;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1040px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:19px;color:var(--teal);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
-.brand img{width:32px;height:32px;border-radius:6px}
-.nav nav a{font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none;margin-left:18px;white-space:nowrap}
+a{transition:color .15s ease}
+header.site{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;flex-wrap:wrap;row-gap:8px;align-items:center;justify-content:space-between;padding:15px 20px;max-width:1040px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:19.5px;color:var(--teal);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand img{width:33px;height:33px;border-radius:8px}
+.nav nav a{font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none;margin-left:20px;white-space:nowrap}
+.nav nav a:hover{color:var(--teal)}
 .nav nav a.here{color:var(--teal);font-weight:700}
-.hero{background:var(--cream);padding:52px 0 44px;border-bottom:1px solid var(--line)}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
-.hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,6vw,50px);line-height:1.08;letter-spacing:-.02em;color:var(--teal);max-width:600px;margin-bottom:16px}
-.hero p{font-size:18px;color:var(--ink2);max-width:560px}
-.steps{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
-.steps span{font-size:13px;font-weight:600;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-section{padding:40px 0 8px}
-.steplabel{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.steplabel .n{font-family:'Fraunces',serif;font-weight:700;font-size:15px;color:#fff;background:var(--teal);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-.steplabel h2{font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--teal);letter-spacing:-.01em}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
-.upload{display:block;border:2px dashed #cfc5b4;border-radius:12px;background:var(--cream2);text-align:center;padding:36px 20px;cursor:pointer}
-.upload .icn{width:54px;height:54px;margin:0 auto 14px;border-radius:14px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center}
-.upload strong{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
+.hero{background:linear-gradient(180deg,var(--cream) 0%,#f5ecdc 100%);padding:60px 0 52px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+.hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(36px,6.4vw,54px);line-height:1.1;letter-spacing:-.015em;color:var(--teal);max-width:600px;margin-bottom:18px}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--terra)}
+.hero p{font-size:18.5px;color:var(--ink2);max-width:560px;line-height:1.6}
+.steps{display:flex;gap:9px;margin-top:30px;flex-wrap:wrap}
+.steps span{font-size:13px;font-weight:600;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;box-shadow:var(--shadow-sm)}
+section{padding:46px 0 8px}
+.steplabel{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.steplabel .n{font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:#fdf8ef;background:var(--teal);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px rgba(31,75,68,.25)}
+.steplabel h2{font-family:'Fraunces',serif;font-weight:600;font-size:27px;color:var(--teal);letter-spacing:-.01em}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.upload{display:block;border:1.5px dashed #d5c9b2;border-radius:16px;background:var(--cream2);text-align:center;padding:40px 22px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.upload:hover{border-color:var(--teal2);background:#f6f1e7}
+.upload .icn{width:56px;height:56px;margin:0 auto 16px;border-radius:18px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center}
+.upload strong{display:block;font-size:17.5px;font-weight:600;margin-bottom:5px}
 .upload small{color:var(--ink2);font-size:14px}
-.upload.hasimg{padding:10px;border-style:solid;border-color:var(--line)}
+.upload.hasimg{padding:12px;border-style:solid;border-color:var(--line)}
 .upload.hasimg .icn,.upload.hasimg small{display:none}
-.upload img.up{max-height:220px;width:auto;margin:0 auto;border-radius:10px}
-.upload .chg{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--teal2)}
-.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:16px;background:var(--teal-soft);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--teal)}
+.upload img.up{max-height:220px;width:auto;margin:0 auto;border-radius:12px}
+.upload .chg{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--teal2)}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:18px;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--teal);line-height:1.55}
 .privacy b{font-weight:700}
-.trust{display:flex;gap:14px;align-items:flex-start;background:var(--teal-soft);border:1px solid #cfe0da;border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.trust{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,#eef4ef,#e7f0ea);border:1px solid #d3e2d9;border-radius:16px;padding:18px 20px;margin-bottom:18px;font-size:15.5px;line-height:1.55;color:var(--ink)}
 .trust svg{flex:none;margin-top:2px}
 .trust strong{color:var(--teal)}
-.trust .tsub{display:block;margin-top:6px;font-size:13.5px;color:var(--ink2)}
-.trustmini{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 0;font-size:13.5px;color:var(--teal);font-weight:600}
-.q{margin-bottom:22px}
-.q h3{font-size:16px;font-weight:600;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:15px;font-weight:500;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;color:var(--ink);cursor:pointer;user-select:none}
-.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.chip.terra.on{background:var(--terra);border-color:var(--terra)}
-.btn{display:inline-block;background:var(--terra);color:#fff;font-weight:700;font-size:16px;border:none;border-radius:10px;padding:15px 30px;text-decoration:none;width:100%;text-align:center;cursor:pointer}
-.btn:disabled{opacity:.6;cursor:default}
-.hint{text-align:center;font-size:13px;color:var(--ink2);margin-top:10px}
-.msg{border-radius:10px;padding:14px 16px;font-size:15px;margin-top:16px;display:none}
+.trust .tsub{display:block;margin-top:7px;font-size:13.5px;color:var(--ink2)}
+.trustmini{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0 0;font-size:13.5px;color:var(--teal);font-weight:600}
+.q{margin-bottom:26px}
+.q:last-of-type{margin-bottom:18px}
+.q h3{font-size:16.5px;font-weight:600;margin-bottom:12px;letter-spacing:-.005em}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:15px;font-weight:500;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;color:var(--ink);cursor:pointer;user-select:none;transition:all .15s ease}
+.chip:hover{border-color:#c9bba0;transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fdf8ef;box-shadow:0 2px 8px rgba(31,75,68,.22)}
+.chip.terra.on{background:var(--terra);border-color:var(--terra);box-shadow:0 2px 8px rgba(195,100,68,.25)}
+.btn{display:inline-block;background:var(--terra);color:#fff;font-weight:700;font-size:16.5px;letter-spacing:.01em;border:none;border-radius:14px;padding:16px 30px;text-decoration:none;width:100%;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(195,100,68,.3);transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(195,100,68,.34)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn.save{background:var(--teal);box-shadow:0 4px 14px rgba(31,75,68,.28)}
+.btn.save:hover{box-shadow:0 6px 18px rgba(31,75,68,.32)}
+.btn.save2{background:#fff;color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
+.btn.save2:hover{box-shadow:var(--shadow-sm)}
+.hint{text-align:center;font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.55}
+.msg{border-radius:12px;padding:14px 16px;font-size:15px;margin-top:16px;display:none;line-height:1.55}
 .msg.err{background:#fbe9e7;color:#8a3324}
 .msg.cap{background:var(--terra-soft);color:#7a3b22}
 .msg a{font-weight:700;cursor:pointer}
 /* result */
-.plan{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.plan-head{background:var(--teal);color:#fff;padding:24px 26px}
-.plan-head .ph-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8cf;margin-bottom:6px}
-.plan-head h3{font-family:'Fraunces',serif;font-weight:600;font-size:28px;letter-spacing:-.01em;line-height:1.15}
-.plan-photo{display:flex;gap:14px;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line);background:var(--cream2)}
-.plan-photo img{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.plan-photo p{font-size:14px;color:var(--ink2)}
-.plan-body{padding:24px 26px}
-.plan-body h4{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--teal);margin:20px 0 10px}
+.plan{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.plan-head{background:linear-gradient(135deg,#1f4b44 0%,#2c5f52 100%);color:#fdf8ef;padding:28px 28px}
+.plan-head .ph-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bcd8cf;margin-bottom:8px}
+.plan-head h3{font-family:'Fraunces',serif;font-weight:500;font-size:30px;letter-spacing:-.01em;line-height:1.15}
+.plan-photo{display:flex;gap:14px;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:var(--cream2)}
+.plan-photo img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.plan-photo p{font-size:14px;color:var(--ink2);line-height:1.55}
+.plan-body{padding:26px 28px}
+.plan-body h4{font-family:'Fraunces',serif;font-size:19.5px;font-weight:600;color:var(--teal);margin:24px 0 12px;letter-spacing:-.005em}
 .plan-body h4:first-child{margin-top:0}
-.zone{display:flex;gap:12px;margin-bottom:10px}
-.zone .m{flex:none;font-size:12px;font-weight:700;color:var(--terra);background:var(--terra-soft);border-radius:6px;padding:3px 8px;height:fit-content;margin-top:3px}
-.zone p{font-size:15px}
-.rule{background:var(--terra-soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.zone{display:flex;gap:12px;margin-bottom:11px}
+.zone .m{flex:none;font-size:12px;font-weight:700;color:var(--terra);background:var(--terra-soft);border-radius:7px;padding:3px 9px;height:fit-content;margin-top:3px}
+.zone p{font-size:15px;line-height:1.6}
+.rule{background:var(--terra-soft);border-radius:12px;padding:15px 17px;font-size:15px;line-height:1.6}
 .rule b{color:var(--terra)}
-.tiers{display:grid;gap:10px}
-.tier{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.tier .t{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.tiers{display:grid;gap:11px}
+.tier{border:1px solid var(--line);border-radius:12px;padding:15px 17px;transition:box-shadow .15s ease}
+.tier:hover{box-shadow:var(--shadow-sm)}
+.tier .t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
 .tier.free .t{color:var(--teal2)}.tier.mid .t{color:var(--terra)}.tier.full .t{color:var(--ink)}
-.tier p{font-size:14.5px;color:var(--ink2)}
-.plan-foot{padding:0 26px 26px;display:grid;gap:10px}
-.save{background:var(--teal)}
-.save2{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.tier p{font-size:14.5px;color:var(--ink2);line-height:1.55}
+.plan-foot{padding:0 28px 28px;display:grid;gap:11px}
 .ghost{background:none;border:none;color:var(--ink2);font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
+.ghost:hover{color:var(--teal)}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.after{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
-footer.site{border-top:1px solid var(--line);margin-top:48px;padding:26px 0;font-size:14px;color:var(--ink2);background:#fff}
+.after{margin-top:18px;border-top:1px dashed #ddd2bf;padding-top:18px}
+.shot{border:1px solid var(--line);border-radius:16px;margin-top:16px;box-shadow:var(--shadow-sm)}
 canvas{display:none}
-.shot{border:1px solid var(--line);border-radius:12px;margin-top:14px}
+footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font-size:14px;color:var(--ink2);background:#fff;line-height:1.7}
+:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
 </style></head><body>
 <header class="site"><div class="nav"><a class="brand" href="index.html"><img src="img/logo-mark.png" alt="Label &amp; Organize logo">Label &amp; Organize</a><nav><a href="index.html#categories">Categories</a><a href="index.html#articles">Articles</a><a class="here" href="pantry-plan.html">20-Min Plan</a><a href="about.html">About</a></nav></div></header>
 
 <section class="hero"><div class="wrap">
 <div class="kicker">Free tool · Any shelf, cabinet, or closet</div>
-<h1>Show us your messiest shelf. Leave with a 20-minute plan.</h1>
+<h1>Show us your messiest shelf. Leave with a <em>20-minute plan</em>.</h1>
 <p>One photo, three quick questions, and you get a simple plan for today: what goes where, what to let go of, and exactly what to buy (or not buy).</p>
 <div class="steps"><span>1 · Add a photo</span><span>2 · Answer 3 questions</span><span>3 · Get your plan</span></div>
 </div></section>
@@ -102,14 +115,14 @@ canvas{display:none}
 <div class="wrap">
 <section id="s1"><div class="steplabel"><span class="n">1</span><h2>Add a photo of your shelf</h2></div>
 <div class="card">
-<div class="trust"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f4f49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Private by design.</strong> Your photo is never saved on our servers and never published. It is used once to build your plan, and that is it.<span class="tsub">Adding an after photo later? Your before photo stays on your own device, in your browser only, and is removed after 7 days or whenever you clear it.</span></span></div>
+<div class="trust"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Private by design.</strong> Your photo is never saved on our servers and never published. It is used once to build your plan, and that is it.<span class="tsub">Adding an after photo later? Your before photo stays on your own device, in your browser only, and is removed after 7 days or whenever you clear it.</span></span></div>
 <label class="upload" id="upl">
-<span class="icn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+<span class="icn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#33705f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
 <strong id="upl-t">Tap to add a photo</strong>
 <small>A pantry, cabinet, closet, or any messy shelf. Blurry is fine.</small>
 <input type="file" id="file" accept="image/*" capture="environment" style="display:none">
 </label>
-<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f4f49" stroke-width="2" style="flex:none;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Your photo stays private.</b> It goes to our AI provider once, to build your plan. We never save or publish it, and our provider keeps nothing: zero data retention is on. Your own browser keeps a copy for 7 days so you can add an after photo; delete it anytime below.</span></div>
+<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2" style="flex:none;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Your photo stays private.</b> It goes to our AI provider once, to build your plan. We never save or publish it, and our provider keeps nothing: zero data retention is on. Your own browser keeps a copy for 7 days so you can add an after photo; delete it anytime below.</span></div>
 <div class="after" id="returnbox" style="display:none">
 <b>Back with your after photo?</b> Your before photo is still in this browser. Add the after shot and get your before-and-after card.
 <div style="margin-top:10px"><label class="chip" style="display:inline-block">Add my after photo<input type="file" id="file3" accept="image/*" style="display:none"></label> <a id="forget" style="font-size:13px;margin-left:10px;cursor:pointer;text-decoration:underline">Forget my before photo</a></div>
@@ -122,7 +135,7 @@ canvas{display:none}
 <div class="q" data-q="household"><h3>Who lives here?</h3><div class="chips"><span class="chip on" data-v="me">Just me</span><span class="chip" data-v="couple">Couple</span><span class="chip" data-v="family">Family with kids</span><span class="chip" data-v="roommates">Roommates</span></div></div>
 <div class="q" data-q="annoyance"><h3>What annoys you most?</h3><div class="chips"><span class="chip on" data-v="find">I can't find anything</span><span class="chip" data-v="fall">Things fall out</span><span class="chip" data-v="space">No space left</span><span class="chip" data-v="messy">It just looks messy</span></div></div>
 <div class="q" data-q="budget"><h3>Your budget for fixing it?</h3><div class="chips"><span class="chip terra on" data-v="free">$0 · free fixes only</span><span class="chip terra" data-v="mid">Under $30</span><span class="chip terra" data-v="full">Under $100</span></div></div>
-<div class="trustmini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4f49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Your photo is used once, never saved on our servers.</div>
+<div class="trustmini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Your photo is used once, never saved on our servers.</div>
 <button class="btn" id="go">Build my 20-minute plan</button>
 <div class="hint">Takes about 15 seconds. No email, no account.</div>
 <div class="msg err" id="err"></div>
@@ -139,7 +152,7 @@ canvas{display:none}
 <div id="p-steps"></div>
 <h4>Your keep / donate / toss rule</h4>
 <div class="rule" id="p-rule"></div>
-<h4>Shopping list: pick your tier</h4>
+<h4 id="tiers-h">Optional: buy only if you want to</h4>
 <div class="tiers" id="p-tiers"></div>
 <div class="after" id="afterbox">
 <b>Did the 20 minutes?</b> Add your after photo and get a before-and-after card worth pinning.
@@ -272,21 +285,31 @@ $("go").addEventListener("click", async ()=>{
   if(!photoData){ showErr("Add a photo of your shelf first. That's what makes the plan yours."); return; }
   const btn = $("go"); btn.disabled = true;
   btn.innerHTML = '<span class="spin"></span>Looking at your shelf…';
-  try{
-    const res = await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json", "x-visitor-id": VID || ""},
-      body: JSON.stringify({image:photoData, household:answer("household"), annoyance:answer("annoyance"), budget:answer("budget")})});
-    if(res.status === 429){
-      let code = ""; try{ code = (await res.json()).error || ""; }catch(e){}
-      $(code === "visitor_limit" ? "vcap" : "cap").style.display="block";
-      ev(code === "visitor_limit" ? "plan_vlimit" : "plan_cap");
-      btn.disabled=false; btn.textContent="Build my 20-minute plan"; return;
-    }
-    if(!res.ok) throw new Error("bad");
-    const scene = await res.json();
-    if(scene && scene.pantry === false){ ev("plan_refused"); showErr("That photo does not look like a shelf, cabinet, closet, or storage space. Snap the spot you want to tackle and try again."); btn.disabled=false; btn.textContent="Build my 20-minute plan"; return; }
-    ev("plan_photo");
-    buildAndShow(scene);
-  }catch(e){ showErr(DAILY_MSG); }
+  const payload = JSON.stringify({image:photoData, household:answer("household"), annoyance:answer("annoyance"), budget:answer("budget")});
+  let scene = null, capped = null, refused = false;
+  for(let attempt=0; attempt<2 && !scene && !capped && !refused; attempt++){
+    if(attempt===1) await new Promise(r=>setTimeout(r,1500)); // one silent retry on hiccups
+    try{
+      const res = await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json", "x-visitor-id": VID || ""}, body: payload});
+      if(res.status === 429){
+        let code = ""; try{ code = (await res.json()).error || ""; }catch(e){}
+        capped = code === "visitor_limit" ? "vcap" : "cap";
+        continue;
+      }
+      if(res.status === 503){
+        let code = ""; try{ code = (await res.json()).error || ""; }catch(e){}
+        if(code === "ai_busy_day"){ capped = "cap"; continue; } // daily AI budget used up: same honest cap box, no retry
+      }
+      if(!res.ok) continue;
+      const s = await res.json();
+      if(s && s.pantry === false){ refused = true; continue; }
+      scene = s;
+    }catch(e){ /* network hiccup: the retry covers it */ }
+  }
+  if(capped){ $(capped).style.display="block"; ev(capped === "vcap" ? "plan_vlimit" : "plan_cap"); }
+  else if(refused){ ev("plan_refused"); showErr("That photo does not look like a shelf, cabinet, closet, or storage space. Snap the spot you want to tackle and try again."); }
+  else if(scene){ ev("plan_photo"); buildAndShow(scene); }
+  else showErr(DAILY_MSG);
   btn.disabled=false; btn.textContent="Build my 20-minute plan";
 });
 $("cap-fb").addEventListener("click", ()=>{ ev("plan_fallback"); buildAndShow(null); });
@@ -303,12 +326,14 @@ function buildAndShow(scene){
   const zones = (scene && scene.zones && scene.zones.length>=3 ? scene.zones : guessZones(items)).slice(0,4);
   const plan = {};
   plan.kick = scene ? "Your plan · from your photo" : "Your plan · from your answers";
-  plan.title = makeTitle(zones, a);
+  plan.title = makeTitle(zones, a, scene);
   plan.summary = scene && scene.summary ? scene.summary :
     "Built from your answers for a shelf shared by " + HH[a.household] + ".";
+  if(scene && scene.quality === "low") plan.summary += " Your photo was a bit unclear, so this plan stays more general than usual; a sharper photo gets sharper zones.";
   plan.steps = makeSteps(zones, a, scene);
   plan.rule = makeRule(a, scene);
   plan.tiers = makeTiers(items, a, scene);
+  plan.budget = a.budget;
   lastPlan = plan;
   renderPlan(plan, scene);
   renderCard(plan, scene);
@@ -321,37 +346,55 @@ function guessZones(items){
   while(z.length<4){ const p = pad[z.length]; if(!z.includes(p)) z.push(p); else z.push("miscellaneous"); }
   return z;
 }
-function makeTitle(zones, a){
+function makeTitle(zones, a, scene){
   const n = zones.length;
   const zword = n + " zone" + (n>1?"s":"");
-  if(a.budget==="free") return "One shelf, " + zword + ", zero new stuff";
-  if(a.budget==="mid") return "One shelf, " + zword + ", under $30";
-  return "One shelf, " + zword + ", done right";
+  const NOUNS = {pantry:"shelf", kitchen:"cabinet", bathroom:"cabinet", closet:"closet", bedroom:"corner", living:"corner", laundry:"corner", office:"desk", garage:"corner", other:"space"};
+  const noun = NOUNS[sceneOf(scene)];
+  if(a.budget==="free") return "One " + noun + ", " + zword + ", zero new stuff";
+  if(a.budget==="mid") return "One " + noun + ", " + zword + ", under $30";
+  return "One " + noun + ", " + zword + ", done right";
 }
 const SCENES = ["pantry","kitchen","bathroom","closet","bedroom","living","laundry","office","garage","other"];
 function sceneOf(scene){ return scene && SCENES.includes(scene.scene) ? scene.scene : "pantry"; }
 function makeSteps(zones, a, scene){
   const sc = sceneOf(scene);
   const clutter = scene && scene.clutter ? scene.clutter : "medium";
-  const s1 = clutter==="high"
-    ? "Empty the shelf onto the counter, wipe it down, and toss anything expired, empty, or broken as it comes off. Work fast, decide in seconds, not minutes."
-    : "Take everything off the shelf and give it a quick wipe. Toss anything expired or broken as you go.";
+  const S1 = {
+    pantry:   {high:"Empty the shelf onto the counter, wipe it down, and toss anything expired, empty, or broken as it comes off. Work fast, decide in seconds, not minutes.", low:"Take everything off the shelf and give it a quick wipe. Toss anything expired or broken as you go."},
+    kitchen:  {high:"Empty the cabinet onto the counter, wipe it down, and toss anything expired, empty, or broken as it comes off. Work fast, decide in seconds, not minutes.", low:"Take everything out of the cabinet and give it a quick wipe. Toss anything expired or broken as you go."},
+    bathroom: {high:"Empty the cabinet onto the counter, wipe it down, and toss anything expired or dried out as it comes off. Work fast, decide in seconds, not minutes.", low:"Take everything off the cabinet shelf and give it a quick wipe. Toss anything expired as you go."},
+    closet:   {high:"Pull everything out onto the bed. Work fast, decide in seconds, not minutes.", low:"Take everything off the rail and shelf and lay it on the bed."},
+    bedroom:  {high:"Pull everything out onto the bed. Work fast, decide in seconds, not minutes.", low:"Take everything out of the corner and lay it on the bed."},
+    living:   {high:"Clear the whole unit onto the floor. Work fast, decide in seconds, not minutes.", low:"Take everything off the shelves and pile it on the sofa or floor."},
+    laundry:  {high:"Gather everything into one pile on the floor. Work fast, decide in seconds, not minutes.", low:"Gather everything into one pile where you can see it all."},
+    office:   {high:"Sweep everything on the desk into one box. Work fast, decide in seconds, not minutes.", low:"Clear the desk surface into one box. Keep out only what today's work needs."},
+    garage:   {high:"Drag everything in this zone out into the open. Work fast, decide in seconds, not minutes.", low:"Move everything in this zone out into the open where you can see it all."},
+    other:    {high:"Empty the whole space into one pile. Work fast, decide in seconds, not minutes.", low:"Take everything out and pile it where you can see it all."}
+  };
+  const s1 = S1[sc][clutter==="high" ? "high" : "low"];
   const zlist = zones.map((z,i)=> (i===zones.length-1 && zones.length>2 ? "and " : "") + "“" + cap(z) + "”").join(", ");
   let s2 = "Sort what came off into " + zones.length + " piles: " + zlist + ", plus a “doesn’t belong here” pile for whatever wandered in.";
-  let s3 = "Put it back by zone. ";
-  if(a.household==="family") s3 += "Kids’ things go on the lowest shelf where small hands can reach, everyday things at eye level, back-stock and rarely used items up top or in the back.";
-  else s3 += "Everyday things at eye level, back-stock and rarely used items up top or in the back.";
+  let s3 = "Put it back by zone";
+  if(scene && scene.reuse) s3 += ", reusing what you already have: " + String(scene.reuse).replace(/\.$/,"");
+  s3 += ". ";
+  const plc = scene && Array.isArray(scene.placement) ? scene.placement.filter(p=>p && String(p).trim()).slice(0, zones.length) : [];
+  if(plc.length >= 2) s3 += plc.map(p=>cap(String(p).trim().replace(/\.$/,""))).join(". ") + ". ";
+  if(a.household==="family" && ["pantry","kitchen","living","bedroom","laundry","closet"].includes(sc)) s3 += "Things the kids use go on the lowest level where small hands can reach, everyday things at eye level, rarely used items up top or in the back.";
+  else if(sc==="office") s3 += "Everyday tools within arm's reach; everything else goes in a drawer or bin, one zone each.";
+  else if(sc==="garage") s3 += "Everyday gear at waist height near the door; seasonal and rarely used items higher up or deeper in.";
+  else if(plc.length < 2) s3 += "Everyday things at eye level, back-stock and rarely used items up top or in the back.";
   const s4map = {
-    pantry: "Fill one box with sealed, unexpired food nobody in the house actually eats. Lid on, box by the door, done.",
-    kitchen: "Fill one box with sealed, unexpired food nobody in the house actually eats. Lid on, box by the door, done.",
-    bathroom: "Bag anything expired, old medicine most of all. A pharmacy take-back disposes of old meds safely; sealed, unused toiletries can go to a local shelter.",
-    closet: "Fill one bag with anything in good shape that nobody wears or reaches for. Bag by the door, donated this week.",
-    laundry: "Toss the empty bottles and dried-out products, and combine half-used duplicates into one. What is left earns its shelf space.",
-    office: "Box up the supplies nobody has touched in months for donation, and recycle the dried-up pens and old papers as you go.",
-    bedroom: "Fill one bag with anything in good shape that nobody wears or reaches for, nightstand clutter included. Bag by the door, donated this week.",
-    living: "Fill one box with the duplicates, dead gadgets, and decor nobody would miss. Sealed toys and games in good shape can be donated; the box goes by the door.",
-    garage: "Make three piles as you go: keep, donate (tools and gear in working shape), and dispose. Old paint, chemicals, and batteries go to a hazardous-waste drop-off, never the trash.",
-    other: "Fill one box with sealed, unused items in good shape that nobody reaches for. Expired things and old medicine never go in the donation box; a pharmacy take-back disposes of old meds safely. Box by the door, donated this week."
+    pantry: "If you spot sealed, unexpired food nobody in the house eats, fill one box with it. Lid on, box by the door, done.",
+    kitchen: "If you spot sealed, unexpired food nobody in the house eats, fill one box with it. Lid on, box by the door, done.",
+    bathroom: "Bag anything expired you spot, old medicine most of all. A pharmacy take-back disposes of old meds safely; any sealed, unused toiletries can go to a local shelter.",
+    closet: "If there is anything in good shape you have not worn or reached for in a year, fill one bag with it. Bag by the door, donated this week.",
+    laundry: "Toss any empty bottles and dried-out products you find, and combine half-used duplicates into one. What is left earns its shelf space.",
+    office: "Box up any supplies that have sat untouched for months, and recycle any dried-up pens and old papers as you go.",
+    bedroom: "If there is anything in good shape you have not worn or reached for in a year, nightstand clutter included, fill one bag with it. Bag by the door, donated this week.",
+    living: "Box any duplicates, dead gadgets, and decor you would not miss. Any sealed toys and games in good shape can be donated; the box goes by the door.",
+    garage: "Make three piles as you go: keep, donate (tools and gear in working shape), and dispose. Any old paint, chemicals, and batteries go to a hazardous-waste drop-off, never the trash.",
+    other: "If you spot sealed, unused items in good shape that nobody reaches for, fill one box with them. Box by the door, donated this week."
   };
   return [{m:"5 min",t:s1},{m:"7 min",t:s2},{m:"6 min",t:s3},{m:"2 min",t:s4map[sc]}];
 }
@@ -367,7 +410,7 @@ function makeRule(a, scene){
     bedroom: 'Worn or used in the last <b>year</b>? Keep it. Good shape but never reached for? <b>Donate.</b> Stained, torn, or broken? <b>Toss</b> without a second thought.',
     living: 'Used in the last <b>3 months</b>? Keep it. Works and is in good shape, but never used? <b>Donate.</b> Broken, dead, or missing pieces? <b>Toss</b> without a second thought.',
     garage: 'Used in the last <b>year</b>? Keep it. Working but never used? <b>Donate</b> or sell it. Broken, rusted, or expired (yes, paint and chemicals expire)? <b>Dispose</b> of it properly, hazardous waste goes to a drop-off site.',
-    other: 'Used in the last <b>3 months</b>? Keep it. Unused but in good shape? <b>Donate.</b> Expired, broken, or worn out? <b>Toss</b> without a second thought. Old medicine is never donated: a pharmacy take-back gets rid of it safely.'
+    other: 'Used in the last <b>3 months</b>? Keep it. Unused but in good shape? <b>Donate.</b> Expired, broken, or worn out? <b>Toss</b> without a second thought.'
   };
   const base = bases[sc];
   if(a.annoyance==="find") return base + "<br><br>And the finder’s rule: everything gets a zone, and every zone gets a spot at the front you can see.";
@@ -422,6 +465,7 @@ function makeTiers(items, a, scene){
     if(a.budget==="full") full = "Matching airtight containers for the everyday items, a turntable for oils and sauces, and a label for every zone.";
   }
   const tiers=[{c:"free",t:"Free fix · $0",p:free},{c:"mid",t:"$20 fix",p:mid},{c:"full",t:"Full set · under $60",p:full}];
+  if(a.budget==="free") return tiers.slice(0,1); // $0 budget: free fix only, no paid suggestions
   return tiers;
 }
 function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -434,6 +478,7 @@ function renderPlan(plan, scene){
   $("p-summary").textContent = plan.summary;
   $("p-steps").innerHTML = plan.steps.map(s=>'<div class="zone"><span class="m">'+s.m+'</span><p>'+s.t+'</p></div>').join("");
   $("p-rule").innerHTML = plan.rule;
+  $("tiers-h").textContent = plan.budget === "free" ? "No shopping needed for this plan" : "Optional: buy only if you want to";
   $("p-tiers").innerHTML = plan.tiers.map(t=>'<div class="tier '+t.c+'"><div class="t">'+t.t+'</div><p>'+t.p+'</p></div>').join("");
 }
 $("again").addEventListener("click", ()=>{ window.scrollTo({top:0,behavior:"smooth"}); });
@@ -469,18 +514,18 @@ async function renderCard(plan, scene){
   await document.fonts.ready;
   const cv = $("cv"), ctx = cv.getContext("2d");
   const W=1000, H=1500, M=72;
-  ctx.fillStyle="#f7f1e6"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#f8f1e4"; ctx.fillRect(0,0,W,H);
   ctx.textBaseline="alphabetic"; ctx.textAlign="left";
   const logo = await loadImg("img/logo-mark.png");
   ctx.drawImage(logo, M, 64, 52, 52);
-  ctx.fillStyle="#1f4f49"; ctx.font="700 28px Fraunces, serif"; ctx.textBaseline="middle";
+  ctx.fillStyle="#1f4b44"; ctx.font="700 28px Fraunces, serif"; ctx.textBaseline="middle";
   ctx.fillText("Label & Organize", M+68, 92);
   ctx.textBaseline="alphabetic";
   let y = 158;
-  ctx.fillStyle="#c05f3e"; ctx.font="700 19px 'DM Sans', sans-serif";
+  ctx.fillStyle="#c36444"; ctx.font="700 19px 'DM Sans', sans-serif";
   const KICKERS = {pantry:"PANTRY SHELF", kitchen:"KITCHEN CABINET", bathroom:"BATHROOM CABINET", closet:"CLOSET", bedroom:"BEDROOM SHELF", living:"LIVING ROOM SHELF", laundry:"LAUNDRY SHELF", office:"DESK SHELF", garage:"GARAGE SHELF", other:"MY SHELF"};
   ctx.fillText("MY 20-MINUTE PLAN \u00b7 " + KICKERS[sceneOf(scene)], M, y); y += 34;
-  ctx.fillStyle="#1f4f49"; ctx.font="600 58px Fraunces, serif";
+  ctx.fillStyle="#1f4b44"; ctx.font="600 58px Fraunces, serif";
   layoutLines(ctx, plan.title, W-2*M).slice(0,2).forEach(l=>{ y += 62; ctx.fillText(l, M, y); });
   y += 26;
   const ph = 340;
@@ -488,37 +533,40 @@ async function renderCard(plan, scene){
     await drawCover(ctx, photoData, M, y, W-2*M, ph, 18);
     y += ph + 34;
   } else { y += 6; }
-  ctx.fillStyle="#2f6f62"; ctx.font="700 17px 'DM Sans'"; ctx.fillText("TODAY, IN ORDER", M, y+16); y += 40;
+  ctx.fillStyle="#33705f"; ctx.font="700 17px 'DM Sans'"; ctx.fillText("TODAY, IN ORDER", M, y+16); y += 40;
   plan.steps.slice(0,3).forEach((s,i)=>{
-    ctx.fillStyle="#c05f3e"; ctx.font="700 26px Fraunces, serif"; ctx.fillText(String(i+1), M, y+26);
-    ctx.fillStyle="#26302e"; ctx.font="23px 'DM Sans'";
+    ctx.fillStyle="#c36444"; ctx.font="700 26px Fraunces, serif"; ctx.fillText(String(i+1), M, y+26);
+    ctx.fillStyle="#2b3330"; ctx.font="23px 'DM Sans'";
     const used = drawLines(ctx, s.t.replace(/<[^>]+>/g,""), M+48, y+28, W-2*M-48, 30, 3);
     y += used + 16;
   });
   y += 12;
-  ctx.fillStyle="#2f6f62"; ctx.font="700 17px 'DM Sans'"; ctx.fillText("MY RULE", M, y+16); y += 34;
+  ctx.fillStyle="#33705f"; ctx.font="700 17px 'DM Sans'"; ctx.fillText("MY RULE", M, y+16); y += 34;
   const ruleText = plan.rule.split(/<br\s*\/?>/)[0].replace(/<[^>]+>/g,"");
-  ctx.font="22px 'DM Sans'";
-  const rCount = Math.min(layoutLines(ctx, ruleText, W-2*M-48).length, 2);
-  const boxH = rCount*30 + 36;
-  ctx.fillStyle="#f6e3d9"; roundRect(ctx, M, y, W-2*M, boxH, 14); ctx.fill();
-  ctx.fillStyle="#26302e";
-  drawLines(ctx, ruleText, M+24, y+38, W-2*M-48, 30, 2);
+  let rFont = 22, rLh = 30;
+  ctx.font=rFont+"px 'DM Sans'";
+  if(layoutLines(ctx, ruleText, W-2*M-48).length > 3){ rFont = 20; rLh = 27; ctx.font=rFont+"px 'DM Sans'"; }
+  const rCount = Math.min(layoutLines(ctx, ruleText, W-2*M-48).length, 3);
+  const boxH = rCount*rLh + 36;
+  ctx.fillStyle="#f8e7da"; roundRect(ctx, M, y, W-2*M, boxH, 14); ctx.fill();
+  ctx.fillStyle="#2b3330";
+  drawLines(ctx, ruleText, M+24, y+40, W-2*M-48, rLh, 3);
   y += boxH + 30;
-  ctx.fillStyle="#2f6f62"; ctx.font="700 17px 'DM Sans'"; ctx.fillText("SHOPPING LIST", M, y+16); y += 32;
-  const tw = (W-2*M-28)/3;
+  ctx.fillStyle="#33705f"; ctx.font="700 17px 'DM Sans'"; ctx.fillText(plan.budget==="free" ? "FREE FIX ONLY, NO SHOPPING" : "SHOPPING LIST", M, y+16); y += 32;
+  const tn = plan.tiers.length;
+  const tw = (W-2*M-14*(tn-1))/tn;
   plan.tiers.forEach((t,i)=>{
     const x = M + i*(tw+14);
     ctx.fillStyle="#fff"; roundRect(ctx, x, y, tw, 160, 14); ctx.fill();
-    ctx.strokeStyle="#e4dfd6"; ctx.lineWidth=2; roundRect(ctx, x, y, tw, 160, 14); ctx.stroke();
-    ctx.fillStyle = t.c==="free" ? "#2f6f62" : t.c==="mid" ? "#c05f3e" : "#26302e";
+    ctx.strokeStyle="#eae1d1"; ctx.lineWidth=2; roundRect(ctx, x, y, tw, 160, 14); ctx.stroke();
+    ctx.fillStyle = t.c==="free" ? "#33705f" : t.c==="mid" ? "#c36444" : "#2b3330";
     ctx.font="700 14px 'DM Sans'"; ctx.fillText(t.t.toUpperCase(), x+16, y+30);
-    ctx.fillStyle="#5b6663"; ctx.font="16px 'DM Sans'";
+    ctx.fillStyle="#66736d"; ctx.font="16px 'DM Sans'";
     drawLines(ctx, t.p, x+16, y+56, tw-32, 22, 4);
   });
-  ctx.strokeStyle="#e4dfd6"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(M,H-96); ctx.lineTo(W-M,H-96); ctx.stroke();
-  ctx.fillStyle="#5b6663"; ctx.font="20px 'DM Sans'"; ctx.fillText("Made with my own photo at", M, H-52);
-  ctx.fillStyle="#1f4f49"; ctx.font="700 22px Fraunces, serif";
+  ctx.strokeStyle="#eae1d1"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(M,H-96); ctx.lineTo(W-M,H-96); ctx.stroke();
+  ctx.fillStyle="#66736d"; ctx.font="20px 'DM Sans'"; ctx.fillText("Made with my own photo at", M, H-52);
+  ctx.fillStyle="#1f4b44"; ctx.font="700 22px Fraunces, serif";
   const site="labelandorganize.github.io"; ctx.fillText(site, W-M-ctx.measureText(site).width, H-52);
   const url = cv.toDataURL("image/png");
   $("dl").href = url;
@@ -529,36 +577,36 @@ async function renderAfterCard(beforeData, afterDataUrl, sc){
   await document.fonts.ready;
   const cv = $("cv2"), ctx = cv.getContext("2d");
   const W=1000, H=1500, M=72;
-  ctx.fillStyle="#f7f1e6"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#f8f1e4"; ctx.fillRect(0,0,W,H);
   ctx.textBaseline="alphabetic"; ctx.textAlign="left";
   const logo = await loadImg("img/logo-mark.png");
   ctx.drawImage(logo, M, 64, 52, 52);
-  ctx.fillStyle="#1f4f49"; ctx.font="700 28px Fraunces, serif"; ctx.textBaseline="middle";
+  ctx.fillStyle="#1f4b44"; ctx.font="700 28px Fraunces, serif"; ctx.textBaseline="middle";
   ctx.fillText("Label & Organize", M+68, 92);
   ctx.textBaseline="alphabetic";
   let y = 158;
   const KICKERS = {pantry:"PANTRY SHELF", kitchen:"KITCHEN CABINET", bathroom:"BATHROOM CABINET", closet:"CLOSET", bedroom:"BEDROOM SHELF", living:"LIVING ROOM SHELF", laundry:"LAUNDRY SHELF", office:"DESK SHELF", garage:"GARAGE SHELF", other:"MY SHELF"};
   const NOUNS = {pantry:"pantry shelf", kitchen:"kitchen cabinet", bathroom:"bathroom cabinet", closet:"closet", bedroom:"bedroom shelf", living:"living room shelf", laundry:"laundry shelf", office:"desk", garage:"garage shelf", other:"shelf"};
   const sceneKey = KICKERS[sc] ? sc : "other";
-  ctx.fillStyle="#c05f3e"; ctx.font="700 19px 'DM Sans', sans-serif";
+  ctx.fillStyle="#c36444"; ctx.font="700 19px 'DM Sans', sans-serif";
   ctx.fillText("BEFORE & AFTER \u00b7 " + KICKERS[sceneKey], M, y); y += 40;
-  ctx.fillStyle="#1f4f49"; ctx.font="600 58px Fraunces, serif";
+  ctx.fillStyle="#1f4b44"; ctx.font="600 58px Fraunces, serif";
   layoutLines(ctx, "20 minutes. That's it.", W-2*M).slice(0,2).forEach(l=>{ y += 62; ctx.fillText(l, M, y); });
   y += 30;
-  ctx.fillStyle="#5b6663"; ctx.font="24px 'DM Sans'";
+  ctx.fillStyle="#66736d"; ctx.font="24px 'DM Sans'";
   y += drawLines(ctx, "My " + NOUNS[sceneKey] + ", sorted in one 20-minute round.", M, y+8, W-2*M, 32, 2) + 22;
   const ph = 560;
   await drawCover(ctx, beforeData, M, y, (W-2*M-16)/2, ph, 18);
   await drawCover(ctx, afterDataUrl, M+(W-2*M+16)/2, y, (W-2*M-16)/2, ph, 18);
   tag(ctx,"BEFORE",M+14,y+14); tag(ctx,"AFTER",M+(W-2*M+16)/2+14,y+14);
   y += ph + 44;
-  ctx.fillStyle="#2f6f62"; ctx.font="700 21px 'DM Sans'";
+  ctx.fillStyle="#33705f"; ctx.font="700 21px 'DM Sans'";
   ctx.fillText("One shelf. One round. Done.", M, y+8); y += 40;
-  ctx.fillStyle="#5b6663"; ctx.font="20px 'DM Sans'";
+  ctx.fillStyle="#66736d"; ctx.font="20px 'DM Sans'";
   drawLines(ctx, "Make your own plan from a photo of your messiest shelf. Free, private, no account.", M, y+8, W-2*M, 28, 2);
-  ctx.strokeStyle="#e4dfd6"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(M,H-96); ctx.lineTo(W-M,H-96); ctx.stroke();
-  ctx.fillStyle="#5b6663"; ctx.font="20px 'DM Sans'"; ctx.fillText("Made with my own photos at", M, H-52);
-  ctx.fillStyle="#1f4f49"; ctx.font="700 22px Fraunces, serif";
+  ctx.strokeStyle="#eae1d1"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(M,H-96); ctx.lineTo(W-M,H-96); ctx.stroke();
+  ctx.fillStyle="#66736d"; ctx.font="20px 'DM Sans'"; ctx.fillText("Made with my own photos at", M, H-52);
+  ctx.fillStyle="#1f4b44"; ctx.font="700 22px Fraunces, serif";
   const site="labelandorganize.github.io"; ctx.fillText(site, W-M-ctx.measureText(site).width, H-52);
   const url = cv.toDataURL("image/png");
   $("badl").href = url;
