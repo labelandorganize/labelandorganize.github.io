@@ -88,7 +88,7 @@ canvas{display:none}
 <header class="site"><div class="nav"><a class="brand" href="index.html"><img src="img/logo-mark.png" alt="Label &amp; Organize logo">Label &amp; Organize</a><nav><a href="index.html#categories">Categories</a><a href="index.html#articles">Articles</a><a class="here" href="pantry-plan.html">20-Min Plan</a><a href="about.html">About</a></nav></div></header>
 
 <section class="hero"><div class="wrap">
-<div class="kicker">Free tool · Pantry &amp; cabinets</div>
+<div class="kicker">Free tool · Any shelf, cabinet, or closet</div>
 <h1>Show us your messiest shelf. Leave with a 20-minute plan.</h1>
 <p>One photo, three quick questions, and you get a simple plan for today: what goes where, what to let go of, and exactly what to buy (or not buy).</p>
 <div class="steps"><span>1 · Add a photo</span><span>2 · Answer 3 questions</span><span>3 · Get your plan</span></div>
@@ -100,7 +100,7 @@ canvas{display:none}
 <label class="upload" id="upl">
 <span class="icn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
 <strong id="upl-t">Tap to add a photo</strong>
-<small>A cabinet, a pantry shelf, or a drawer. Blurry is fine.</small>
+<small>A pantry, cabinet, closet, or any messy shelf. Blurry is fine.</small>
 <input type="file" id="file" accept="image/*" capture="environment" style="display:none">
 </label>
 <div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f4f49" stroke-width="2" style="flex:none;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Your photo stays private.</b> It goes to our AI provider once, to build your plan. We never save or publish it, and our provider keeps nothing: zero data retention is on.</span></div>
@@ -215,7 +215,7 @@ $("go").addEventListener("click", async ()=>{
     if(res.status === 429){ $("cap").style.display="block"; btn.disabled=false; btn.textContent="Build my 20-minute plan"; return; }
     if(!res.ok) throw new Error("bad");
     const scene = await res.json();
-    if(scene && scene.pantry === false){ ev("plan_refused"); showErr("That photo does not look like a pantry, cabinet, or drawer. Snap the shelf you want to tackle and try again."); btn.disabled=false; btn.textContent="Build my 20-minute plan"; return; }
+    if(scene && scene.pantry === false){ ev("plan_refused"); showErr("That photo does not look like a shelf, cabinet, closet, or storage space. Snap the spot you want to tackle and try again."); btn.disabled=false; btn.textContent="Build my 20-minute plan"; return; }
     ev("plan_photo");
     buildAndShow(scene);
   }catch(e){ showErr(DAILY_MSG); }
@@ -237,8 +237,8 @@ function buildAndShow(scene){
   plan.summary = scene && scene.summary ? scene.summary :
     "Built from your answers for a shelf shared by " + HH[a.household] + ".";
   plan.steps = makeSteps(zones, a, scene);
-  plan.rule = makeRule(a);
-  plan.tiers = makeTiers(items, a);
+  plan.rule = makeRule(a, scene);
+  plan.tiers = makeTiers(items, a, scene);
   lastPlan = plan;
   renderPlan(plan, scene);
   renderCard(plan, scene);
@@ -258,36 +258,99 @@ function makeTitle(zones, a){
   if(a.budget==="mid") return "One shelf, " + zword + ", under $30";
   return "One shelf, " + zword + ", done right";
 }
+const SCENES = ["pantry","kitchen","bathroom","closet","bedroom","living","laundry","office","garage","other"];
+function sceneOf(scene){ return scene && SCENES.includes(scene.scene) ? scene.scene : "pantry"; }
 function makeSteps(zones, a, scene){
+  const sc = sceneOf(scene);
   const clutter = scene && scene.clutter ? scene.clutter : "medium";
   const s1 = clutter==="high"
-    ? "Empty the shelf onto the counter, wipe it down, and toss anything expired or stale as it comes off. Work fast, decide in seconds, not minutes."
-    : "Take everything off the shelf and give it a quick wipe. Toss anything expired as you go.";
+    ? "Empty the shelf onto the counter, wipe it down, and toss anything expired, empty, or broken as it comes off. Work fast, decide in seconds, not minutes."
+    : "Take everything off the shelf and give it a quick wipe. Toss anything expired or broken as you go.";
   const zlist = zones.map((z,i)=> (i===zones.length-1 && zones.length>2 ? "and " : "") + "“" + cap(z) + "”").join(", ");
   let s2 = "Sort what came off into " + zones.length + " piles: " + zlist + ", plus a “doesn’t belong here” pile for whatever wandered in.";
   let s3 = "Put it back by zone. ";
-  if(a.household==="family") s3 += "Kids’ snacks go on the lowest shelf where small hands can reach, ";
-  s3 += "everyday things at eye level, back-stock and rarely used items up top or in the back.";
-  let s4 = "Fill one box with sealed, unexpired food nobody in the house actually eats. Lid on, box by the door, done.";
-  return [{m:"5 min",t:s1},{m:"7 min",t:s2},{m:"6 min",t:s3},{m:"2 min",t:s4}];
+  if(a.household==="family") s3 += "Kids’ things go on the lowest shelf where small hands can reach, everyday things at eye level, back-stock and rarely used items up top or in the back.";
+  else s3 += "Everyday things at eye level, back-stock and rarely used items up top or in the back.";
+  const s4map = {
+    pantry: "Fill one box with sealed, unexpired food nobody in the house actually eats. Lid on, box by the door, done.",
+    kitchen: "Fill one box with sealed, unexpired food nobody in the house actually eats. Lid on, box by the door, done.",
+    bathroom: "Bag anything expired, old medicine most of all. A pharmacy take-back disposes of old meds safely; sealed, unused toiletries can go to a local shelter.",
+    closet: "Fill one bag with anything in good shape that nobody wears or reaches for. Bag by the door, donated this week.",
+    laundry: "Toss the empty bottles and dried-out products, and combine half-used duplicates into one. What is left earns its shelf space.",
+    office: "Box up the supplies nobody has touched in months for donation, and recycle the dried-up pens and old papers as you go.",
+    bedroom: "Fill one bag with anything in good shape that nobody wears or reaches for, nightstand clutter included. Bag by the door, donated this week.",
+    living: "Fill one box with the duplicates, dead gadgets, and decor nobody would miss. Sealed toys and games in good shape can be donated; the box goes by the door.",
+    garage: "Make three piles as you go: keep, donate (tools and gear in working shape), and dispose. Old paint, chemicals, and batteries go to a hazardous-waste drop-off, never the trash.",
+    other: "Fill one box with sealed, unused items in good shape that nobody reaches for. Expired things and old medicine never go in the donation box; a pharmacy take-back disposes of old meds safely. Box by the door, donated this week."
+  };
+  return [{m:"5 min",t:s1},{m:"7 min",t:s2},{m:"6 min",t:s3},{m:"2 min",t:s4map[sc]}];
 }
-function makeRule(a){
-  const base = 'Used in the last <b>3 months</b>? Keep it. Sealed and unexpired but nobody eats it? <b>Donate.</b> Open, stale, or expired? <b>Toss</b> without a second thought.';
+function makeRule(a, scene){
+  const sc = sceneOf(scene);
+  const bases = {
+    pantry: 'Used in the last <b>3 months</b>? Keep it. Sealed and unexpired but nobody eats it? <b>Donate.</b> Open, stale, or expired? <b>Toss</b> without a second thought.',
+    kitchen: 'Used in the last <b>3 months</b>? Keep it. Sealed and unexpired but nobody eats it? <b>Donate.</b> Open, stale, or expired? <b>Toss</b> without a second thought.',
+    bathroom: 'Used in the last <b>3 months</b>? Keep it. Sealed and unused? <b>Donate</b> or pass it on. Expired, separated, or crusty? <b>Toss.</b> Old medicine is never donated: a pharmacy take-back gets rid of it safely.',
+    closet: 'Worn or used in the last <b>year</b>? Keep it. Good shape but never reached for? <b>Donate.</b> Stained, torn, or broken? <b>Toss</b> without a second thought.',
+    laundry: 'Used in the last <b>3 months</b>? Keep it. Duplicate half-used bottles? Combine or <b>toss.</b> Empty or dried out? <b>Toss</b> without a second thought.',
+    office: 'Used in the last <b>3 months</b>? Keep it. New and unused but never needed? <b>Donate.</b> Dried out, dead, or outdated? <b>Toss</b> without a second thought.',
+    bedroom: 'Worn or used in the last <b>year</b>? Keep it. Good shape but never reached for? <b>Donate.</b> Stained, torn, or broken? <b>Toss</b> without a second thought.',
+    living: 'Used in the last <b>3 months</b>? Keep it. Works and is in good shape, but never used? <b>Donate.</b> Broken, dead, or missing pieces? <b>Toss</b> without a second thought.',
+    garage: 'Used in the last <b>year</b>? Keep it. Working but never used? <b>Donate</b> or sell it. Broken, rusted, or expired (yes, paint and chemicals expire)? <b>Dispose</b> of it properly, hazardous waste goes to a drop-off site.',
+    other: 'Used in the last <b>3 months</b>? Keep it. Unused but in good shape? <b>Donate.</b> Expired, broken, or worn out? <b>Toss</b> without a second thought. Old medicine is never donated: a pharmacy take-back gets rid of it safely.'
+  };
+  const base = bases[sc];
   if(a.annoyance==="find") return base + "<br><br>And the finder’s rule: everything gets a zone, and every zone gets a spot at the front you can see.";
-  if(a.annoyance==="fall") return base + "<br><br>And the falling rule: nothing stacked more than two high, and small packets live in a bin, never loose.";
+  if(a.annoyance==="fall") return base + "<br><br>And the falling rule: nothing stacked more than two high, and small things live in a bin, never loose.";
   if(a.annoyance==="space") return base + "<br><br>And the space rule: one in, one out. A new item earns its place or it doesn’t stay.";
   return base + "<br><br>And the tidy rule: if it isn’t in a container or a labeled pile, it doesn’t go back on the shelf.";
 }
-function makeTiers(items, a){
+function makeTiers(items, a, scene){
+  const sc = sceneOf(scene);
   const has = w => items.some(i=>i.toLowerCase().includes(w));
-  const free = has("snack")
-    ? "Cut the flaps off two empty cereal or snack boxes and cover them with paper you already have: instant bins for packets and bars."
-    : "Wash out two empty jars or shoe boxes you already own: instant homes for loose packets and small items.";
-  let mid = "Four clear bins with handles, plus a roll of masking tape and a marker for labels.";
-  if(has("spice")) mid = "A tiered spice shelf, two clear bins, plus masking tape and a marker for labels.";
-  else if(has("can")) mid = "A simple can rack, two clear bins, plus masking tape and a marker for labels.";
-  let full = "Turntable for oils and sauces, a stackable can rack, and six airtight containers with one-word labels.";
-  if(a.budget==="full") full = "Matching airtight containers for the everyday items, a turntable for oils and sauces, and a label for every zone.";
+  let free, mid, full;
+  if(sc==="bathroom"){
+    free = "Wash out two empty jars or small boxes you already own: homes for cotton pads, hair ties, and travel minis.";
+    mid = "Two small clear bins, a set of drawer dividers, plus masking tape and a marker for labels.";
+    full = "Stackable drawers for under the sink, an acrylic organizer for the daily items, and a small turntable for bottles.";
+  } else if(sc==="closet"){
+    free = "Turn every hanger backward today; what is still backward in 3 months leaves. Shoe boxes become free shelf bins.";
+    mid = "Slim matching hangers, two shelf dividers, plus masking tape and a marker for labels.";
+    full = "A hanging shelf organizer, three matching fabric bins, and one-word labels for every zone.";
+  } else if(sc==="laundry"){
+    free = "Decant the pods into a jar you already own, and give stray socks a small box of their own.";
+    mid = "Two handled bins, plus masking tape and a marker for labels.";
+    full = "A slim rolling cart, matching detergent dispensers, and one-word labels for every zone.";
+  } else if(sc==="office"){
+    free = "Two mugs or jars you already own become pen and cable cups. Done.";
+    mid = "A drawer organizer tray, plus masking tape and a marker for labels.";
+    full = "A desktop shelf riser, matching supply caddies, and one-word labels for every zone.";
+  } else if(sc==="bedroom"){
+    free = "Shoe boxes become free drawer dividers and shelf bins, no purchase needed.";
+    mid = "Slim matching hangers and two fabric bins, plus masking tape and a marker for labels.";
+    full = "A hanging shelf organizer, drawer dividers for every drawer, and matching bins with one-word labels.";
+  } else if(sc==="living"){
+    free = "Reclaim two gift boxes or shoe boxes: one for remotes and cables, one for the small stuff that roams.";
+    mid = "Two lidded baskets that fit the shelf, plus masking tape and a marker for labels.";
+    full = "Matching lidded baskets for every zone, a cable management box, and one-word labels.";
+  } else if(sc==="garage"){
+    free = "Sort screws, nails, and small parts into jars and coffee cans you already own.";
+    mid = "Two stackable parts bins and a roll of painter's tape with a marker for labels.";
+    full = "A wall-mounted rail with hooks, clear stacking bins for every zone, and bold one-word labels.";
+  } else if(sc==="other"){
+    free = "Wash out two empty jars or shoe boxes you already own: instant homes for loose small items.";
+    mid = "Three clear bins with handles, plus masking tape and a marker for labels.";
+    full = "Matching bins for every zone, a shelf riser, and one-word labels.";
+  } else {
+    free = has("snack")
+      ? "Cut the flaps off two empty cereal or snack boxes and cover them with paper you already have: instant bins for packets and bars."
+      : "Wash out two empty jars or shoe boxes you already own: instant homes for loose packets and small items.";
+    mid = "Four clear bins with handles, plus a roll of masking tape and a marker for labels.";
+    if(has("spice")) mid = "A tiered spice shelf, two clear bins, plus masking tape and a marker for labels.";
+    else if(has("can")) mid = "A simple can rack, two clear bins, plus masking tape and a marker for labels.";
+    full = "Turntable for oils and sauces, a stackable can rack, and six airtight containers with one-word labels.";
+    if(a.budget==="full") full = "Matching airtight containers for the everyday items, a turntable for oils and sauces, and a label for every zone.";
+  }
   const tiers=[{c:"free",t:"Free fix · $0",p:free},{c:"mid",t:"$20 fix",p:mid},{c:"full",t:"Full set · under $60",p:full}];
   return tiers;
 }
@@ -345,7 +408,8 @@ async function renderCard(plan, scene){
   ctx.textBaseline="alphabetic";
   let y = 158;
   ctx.fillStyle="#c05f3e"; ctx.font="700 19px 'DM Sans', sans-serif";
-  ctx.fillText("MY 20-MINUTE PLAN \u00b7 PANTRY SHELF", M, y); y += 34;
+  const KICKERS = {pantry:"PANTRY SHELF", kitchen:"KITCHEN CABINET", bathroom:"BATHROOM CABINET", closet:"CLOSET", bedroom:"BEDROOM SHELF", living:"LIVING ROOM SHELF", laundry:"LAUNDRY SHELF", office:"DESK SHELF", garage:"GARAGE SHELF", other:"MY SHELF"};
+  ctx.fillText("MY 20-MINUTE PLAN \u00b7 " + KICKERS[sceneOf(scene)], M, y); y += 34;
   ctx.fillStyle="#1f4f49"; ctx.font="600 58px Fraunces, serif";
   layoutLines(ctx, plan.title, W-2*M).slice(0,2).forEach(l=>{ y += 62; ctx.fillText(l, M, y); });
   y += 26;
