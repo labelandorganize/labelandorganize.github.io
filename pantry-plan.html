@@ -101,6 +101,91 @@ section{padding:46px 0 8px}
 .shot{border:1px solid var(--line);border-radius:16px;margin-top:16px;box-shadow:var(--shadow-sm)}
 canvas{display:none}
 footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font-size:14px;color:var(--ink2);background:#fff;line-height:1.7}
+.cf-lead{font-size:14.5px;color:var(--ink2);margin-bottom:6px}
+.cf-h{font-size:14px;font-weight:700;color:var(--teal);margin:18px 0 10px}
+.cf-add{display:flex;gap:8px;margin-top:10px;align-items:center}
+.cf-add input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.cf-add .chip{padding:8px 18px}
+#cf-items .chip,#cf-zones .chip{background:var(--teal-soft);border-color:var(--teal-soft);color:var(--teal)}
+.msg{border-radius:12px;padding:14px 16px;font-size:15px;margin-top:16px;display:none;line-height:1.55}
+.msg.err{background:#fbe9e7;color:#8a3324}
+.msg.cap{background:var(--terra-soft);color:#7a3b22}
+.msg a{font-weight:700;cursor:pointer}
+/* result */
+.plan{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.plan-head{background:linear-gradient(135deg,#1f4b44 0%,#2c5f52 100%);color:#fdf8ef;padding:28px 28px}
+.plan-head .ph-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bcd8cf;margin-bottom:8px}
+.plan-head h3{font-family:'Fraunces',serif;font-weight:500;font-size:30px;letter-spacing:-.01em;line-height:1.15}
+.plan-photo{display:flex;gap:14px;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:var(--cream2)}
+.plan-photo img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.plan-photo p{font-size:14px;color:var(--ink2);line-height:1.55}
+.plan-body{padding:26px 28px}
+.plan-body h4{font-family:'Fraunces',serif;font-size:19.5px;font-weight:600;color:var(--teal);margin:24px 0 12px;letter-spacing:-.005em}
+.plan-body h4:first-child{margin-top:0}
+.zone{display:flex;gap:12px;margin-bottom:11px}
+.zone .m{flex:none;font-size:12px;font-weight:700;color:var(--terra);background:var(--terra-soft);border-radius:7px;padding:3px 9px;height:fit-content;margin-top:3px}
+.zone p{font-size:15px;line-height:1.6}
+.rule{background:var(--terra-soft);border-radius:12px;padding:15px 17px;font-size:15px;line-height:1.6}
+.rule b{color:var(--terra)}
+.tiers{display:grid;gap:11px}
+.tier{border:1px solid var(--line);border-radius:12px;padding:15px 17px;transition:box-shadow .15s ease}
+.tier:hover{box-shadow:var(--shadow-sm)}
+.tier .t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.tier.free .t{color:var(--teal2)}.tier.mid .t{color:var(--terra)}.tier.full .t{color:var(--ink)}
+.tier p{font-size:14.5px;color:var(--ink2);line-height:1.55}
+.plan-foot{padding:0 28px 28px;display:grid;gap:11px}
+.ghost{background:none;border:none;color:var(--ink2);font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
+.ghost:hover{color:var(--teal)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.after{margin-top:18px;border-top:1px dashed #ddd2bf;padding-top:18px}
+.shot{border:1px solid var(--line);border-radius:16px;margin-top:16px;box-shadow:var(--shadow-sm)}
+canvas{display:none}
+footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font-size:14px;color:var(--ink2);background:#fff;line-height:1.7}
+:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
+.zone-figure{margin:20px 0 26px;padding:clamp(14px,4vw,24px);border:1px solid #dfd2bf;border-radius:17px;background:#f8f1e4;color:var(--teal)}
+.zone-figure h4{margin:0 0 4px!important;font:600 clamp(24px,5vw,32px)/1.16 Fraunces,Georgia,serif;letter-spacing:-.025em;text-transform:none;color:var(--teal)}
+.zm-overline{font-size:11px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:#8c442b;margin-bottom:8px}
+.zm-note{color:#4c5f55;font-size:14px;line-height:1.45;margin-bottom:16px}
+.zm-board{display:grid;gap:8px}
+.zm-band{background:#ebdfcc;border:1px solid #d1bea0;border-bottom:5px solid #bba27e;border-radius:9px;padding:10px;break-inside:avoid}
+.zm-band.unplaced{background:#eee8dc;border:1px dashed #8c7a64;padding:10px}
+.zm-level{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4d453a;margin:0 0 7px}
+.zm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px;margin:0;list-style:none}
+.zm-tile{display:flex;align-items:flex-start;gap:9px;min-width:0;overflow-wrap:anywhere;background:#fdfaf3;border:1px solid #cbd6cc;border-radius:7px;padding:9px}
+.zm-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:6px;background:#e3eee5;color:#25574b}
+.zm-tile:nth-child(even) .zm-mark{background:#f8e7da;color:#8a442c}
+.zm-mark svg{width:20px;height:20px}
+.zm-name{display:block;font-size:15px;font-weight:700;line-height:1.24;color:#1f4b44}
+.zm-placement{display:block;color:#45544d;font-size:13.5px;line-height:1.36;margin-top:3px}
+.zm-down{margin-top:10px;min-height:44px;display:inline-flex;align-items:center;gap:7px;color:#1f4b44;font-weight:700;font-size:14px;text-underline-offset:3px}
+.zm-down[hidden]{display:none}
+.zm-stock{margin:12px 0 0;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
+.zm-setup{margin-top:15px;border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--cream2)}
+.zm-setup label{display:block;font-weight:700;color:var(--teal);font-size:14px}
+.zm-setup select{display:block;max-width:100%;padding:6px 9px;min-height:44px;font:inherit;border:1px solid #d1bea0;background:white;border-radius:7px;color:var(--ink)}
+.zm-setup p{font-size:13px;color:var(--ink2);margin:3px 0 8px;line-height:1.4}
+.zm-setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:7px;margin:8px 0 0}
+.zm-setup-grid label{padding:8px;background:white;border:1px solid var(--line);border-radius:7px;overflow-wrap:anywhere}
+.zm-setup-grid select{margin-top:3px}
+.zm-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zm-split .zm-tile{padding:7px;gap:5px}
+.zm-split .zm-mark{width:23px;height:23px}
+.zm-split .zm-mark svg{width:16px;height:16px}
+@media(max-width:375px){.zm-split .zm-mark{display:none}}
+@media(max-width:430px){.nav nav{display:flex;flex-wrap:wrap;gap:5px 10px}.nav nav a{margin-left:0}.cf-add input{min-width:0}}
+.zm-tiles:empty::after{content:"No zone assigned";font-size:13px;color:#5b5348}
+.zm-side{font-size:11px;text-transform:uppercase;font-weight:700;color:#775136}
+.zm-photo-compare{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.zm-photo-compare .plan-photo{flex-direction:column;align-items:flex-start;padding:0;margin:20px 0;gap:6px}
+.zm-photo-compare .plan-photo img:not([hidden]){width:100%;max-width:none;max-height:355px;object-fit:contain;object-position:top left;height:auto}
+.zm-photo-compare .plan-photo img[hidden]{display:none}
+.zm-photo-compare .plan-photo small{font-weight:700;color:var(--teal)}
+.zm-photo-compare .plan-photo p{padding:0}
+@media(max-width:630px){.zm-photo-compare{display:block}.zm-photo-compare .plan-photo{margin:0}.zm-photo-compare .plan-photo img:not([hidden]){max-height:220px}}
+
+@media print{.zone-figure{padding:8px;margin:10px 0}.zone-figure h4{font-size:18px}.zm-note,.zm-placement{font-size:11px}.zm-name{font-size:12px}.zm-board{gap:4px}.zm-band{padding:5px}.zm-tile{padding:5px}}
+
 :focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
 </style></head><body>
 <header class="site"><div class="nav"><a class="brand" href="index.html"><img src="img/logo-mark.png" alt="Label &amp; Organize logo">Label &amp; Organize</a><nav><a href="index.html#categories">Categories</a><a href="index.html#articles">Articles</a><a class="here" href="pantry-plan.html">20-Min Plan</a><a href="about.html">About</a></nav></div></header>
@@ -109,20 +194,20 @@ footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font
 <div class="kicker">Free tool · Any shelf, cabinet, or closet</div>
 <h1>Show us your messiest shelf. Leave with a <em>20-minute plan</em>.</h1>
 <p>One photo, three quick questions, and you get a simple plan for today: what goes where, what to let go of, and exactly what to buy (or not buy).</p>
-<div class="steps"><span>1 · Add a photo</span><span>2 · Answer 3 questions</span><span>3 · Get your plan</span></div>
+<div class="steps"><span>1 · Add a photo</span><span>2 · Answer 3 questions</span><span>3 · Check what we spotted</span><span>4 · Get your plan</span></div>
 </div></section>
 
 <div class="wrap">
 <section id="s1"><div class="steplabel"><span class="n">1</span><h2>Add a photo of your shelf</h2></div>
 <div class="card">
-<div class="trust"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Private by design.</strong> Your photo is never saved on our servers and never published. It is used once to build your plan, and that is it.<span class="tsub">Adding an after photo later? Your before photo stays on your own device, in your browser only, and is removed after 7 days or whenever you clear it.</span></span></div>
+<div class="trust"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Private by design.</strong> Your photo is never saved on our servers and never published. It is used to build your plan, and that is it.<span class="tsub">Adding an after photo later? Your before photo stays on your own device, in your browser only, and is removed after 7 days or whenever you clear it.</span></span></div>
 <label class="upload" id="upl">
 <span class="icn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#33705f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
 <strong id="upl-t">Tap to add a photo</strong>
 <small>A pantry, cabinet, closet, or any messy shelf. Blurry is fine.</small>
 <input type="file" id="file" accept="image/*" capture="environment" style="display:none">
 </label>
-<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2" style="flex:none;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Your photo stays private.</b> It goes to our AI provider once, to build your plan. We never save or publish it, and our provider keeps nothing: zero data retention is on. Your own browser keeps a copy for 7 days so you can add an after photo; delete it anytime below.</span></div>
+<div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2" style="flex:none;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Your photo stays private.</b> It goes to our AI provider to build your plan. We never save or publish it, and our provider keeps nothing: zero data retention is on. Your own browser keeps a copy for 7 days so you can add an after photo; delete it anytime below.</span></div>
 <div class="after" id="returnbox" style="display:none">
 <b>Back with your after photo?</b> Your before photo is still in this browser. Add the after shot and get your before-and-after card.
 <div style="margin-top:10px"><label class="chip" style="display:inline-block">Add my after photo<input type="file" id="file3" accept="image/*" style="display:none"></label> <a id="forget" style="font-size:13px;margin-left:10px;cursor:pointer;text-decoration:underline">Forget my before photo</a></div>
@@ -135,7 +220,7 @@ footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font
 <div class="q" data-q="household"><h3>Who lives here?</h3><div class="chips"><span class="chip on" data-v="me">Just me</span><span class="chip" data-v="couple">Couple</span><span class="chip" data-v="family">Family with kids</span><span class="chip" data-v="roommates">Roommates</span></div></div>
 <div class="q" data-q="annoyance"><h3>What annoys you most?</h3><div class="chips"><span class="chip on" data-v="find">I can't find anything</span><span class="chip" data-v="fall">Things fall out</span><span class="chip" data-v="space">No space left</span><span class="chip" data-v="messy">It just looks messy</span></div></div>
 <div class="q" data-q="budget"><h3>Your budget for fixing it?</h3><div class="chips"><span class="chip terra on" data-v="free">$0 · free fixes only</span><span class="chip terra" data-v="mid">Under $30</span><span class="chip terra" data-v="full">Under $100</span></div></div>
-<div class="trustmini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Your photo is used once, never saved on our servers.</div>
+<div class="trustmini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f4b44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Your photo is used to build your plan, never saved on our servers.</div>
 <button class="btn" id="go">Build my 20-minute plan</button>
 <div class="hint">Takes about 15 seconds. No email, no account.</div>
 <div class="msg err" id="err"></div>
@@ -143,11 +228,32 @@ footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font
 <div class="msg cap" id="vcap">You've used today's 3 free plans. Come back tomorrow for fresh ones, or <a id="vcap-fb">build a plan from your answers only</a> (no photo needed).</div>
 </div></section>
 
-<section id="s3" style="display:none"><div class="steplabel"><span class="n">3</span><h2>Today's 20 minutes</h2></div>
+<section id="s2b" style="display:none"><div class="steplabel"><span class="n">3</span><h2>Quick check: what I spotted</h2></div>
+<div class="card">
+<div class="msg cap" id="cf-blurq"></div>
+<img id="cf-photo" alt="Your original photo for checking inventory and shelf count" style="max-height:225px;width:auto;margin:0 0 12px;border-radius:8px" hidden>
+<p class="cf-lead">Tap anything I got wrong to remove it, and add anything I missed. Your plan builds from this list, so a quick fix here makes a better plan.</p>
+<h3 class="cf-h">I spotted these items</h3>
+<div class="chips" id="cf-items"></div>
+<div class="cf-add"><input id="cf-add-item" maxlength="30" placeholder="Add an item I missed..."><span class="chip" id="cf-add-item-btn">Add</span></div>
+<h3 class="cf-h">Suggested zones for your plan</h3>
+<div class="chips" id="cf-zones"></div>
+<div class="cf-add"><input id="cf-add-zone" maxlength="30" placeholder="Add a zone..."><span class="chip" id="cf-add-zone-btn">Add</span></div>
+<div class="zm-setup">
+<label for="cf-shelves">How many shelf levels can you see in your photo?</label>
+<p id="cf-shelves-help">Check the original photo. Leave this blank if it shows a drawer, counter, or an unclear view.</p>
+<select id="cf-shelves" aria-describedby="cf-shelves-help"><option value="">No shelf count confirmed</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+<div class="zm-setup-grid" id="cf-slots"></div>
+</div>
+<button class="btn" id="cf-go" style="margin-top:20px">Looks right. Build my plan</button>
+<div class="hint">No email or account needed. Your before photo stays in this browser so you can add a real after photo.</div>
+</div></section>
+
+<section id="s3" style="display:none"><div class="steplabel"><span class="n">4</span><h2>Today's 20 minutes</h2></div>
 <div class="plan">
 <div class="plan-head"><div class="ph-k" id="p-kick">Your plan · Pantry shelf</div><h3 id="p-title"></h3></div>
-<div class="plan-photo" id="p-photorow"><img id="p-img" alt="Your shelf photo"><p id="p-summary"></p></div>
 <div class="plan-body">
+<div id="p-compare"><div class="plan-photo" id="p-photorow"><div><small id="p-source-label">Original photo</small><img id="p-img" alt="Your original photo, unchanged"></div><p id="p-summary"></p></div><div id="p-zonemap"></div></div>
 <h4>Your 20 minutes, in order</h4>
 <div id="p-steps"></div>
 <h4>Your keep / donate / toss rule</h4>
@@ -162,6 +268,7 @@ footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font
 <div class="plan-foot">
 <a class="btn save" id="dl" href="#" download="my-20-minute-plan.png">Save my plan as an image</a>
 <a class="btn save2" id="pin" href="#" target="_blank" rel="noopener">Pin it to Pinterest</a>
+<button class="ghost" id="adjust" hidden>Adjust checked zones</button>
 <button class="ghost" id="again">Start over with another shelf</button>
 <div class="hint">The image is made for Pinterest. Save it so the plan is waiting when you are.</div>
 <div class="hint" style="margin-top:10px">Ideas for making this better? <a href="mailto:johnmorfy90@gmail.com?subject=Suggestion%20for%20the%20organizing%20plan%20tool" style="color:var(--teal);font-weight:700">Send us your suggestion</a>. It goes straight to our inbox; nothing is stored on the site.</div>
@@ -170,7 +277,7 @@ footer.site{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;font
 <img class="shot" id="cardshot" alt="Your plan card" style="display:none">
 </section>
 
-<section id="s4" style="display:none"><div class="steplabel"><span class="n">4</span><h2>Your before and after</h2></div>
+<section id="s4" style="display:none"><div class="steplabel"><span class="n">5</span><h2>Your before and after</h2></div>
 <div class="card" style="text-align:center">
 <img class="shot" id="bashot" alt="Your before-and-after card" style="max-width:100%">
 <div style="margin-top:14px"><a class="btn save" id="badl" href="#" download="my-before-and-after.png">Save my before-and-after card</a></div>
@@ -246,6 +353,10 @@ $("file").addEventListener("change", e=>{
   const f = e.target.files[0]; if(!f) return;
   readResized(f, d=>{
     photoData = d;
+    confirmScene = null;
+    $("s2b").style.display="none";
+    $("s3").style.display="none";
+    $("s4").style.display="none";
     const u = $("upl"); u.classList.add("hasimg");
     u.querySelector("strong").innerHTML = '<img class="up" src="'+d+'" alt="Your photo"><span class="chg">Tap to change photo</span>';
   });
@@ -308,7 +419,7 @@ $("go").addEventListener("click", async ()=>{
   }
   if(capped){ $(capped).style.display="block"; ev(capped === "vcap" ? "plan_vlimit" : "plan_cap"); }
   else if(refused){ ev("plan_refused"); showErr("That photo does not look like a shelf, cabinet, closet, or storage space. Snap the spot you want to tackle and try again."); }
-  else if(scene){ ev("plan_photo"); buildAndShow(scene); }
+  else if(scene){ ev("plan_photo"); showConfirm(scene); }
   else showErr(DAILY_MSG);
   btn.disabled=false; btn.textContent="Build my 20-minute plan";
 });
@@ -320,17 +431,22 @@ function showErr(t){ const m=$("err"); m.textContent=t; m.style.display="block";
 const HH = {me:"just you", couple:"the two of you", family:"your family", roommates:"your roommates"};
 function buildAndShow(scene){
   lastScene = scene;
+  if(!scene){confirmScene=null;$("s2b").style.display="none";}
   if(scene && photoData) idbSaveBefore(photoData, sceneOf(scene));
   const a = {household:answer("household"), annoyance:answer("annoyance"), budget:answer("budget")};
-  const items = (scene && scene.items && scene.items.length ? scene.items : ["snacks","cans","jars","boxes"]).slice(0,8);
-  const zones = (scene && scene.zones && scene.zones.length>=3 ? scene.zones : guessZones(items)).slice(0,4);
+  const items = scene ? scene.items.slice(0,8) : [];
+  const zones = (scene && scene.zones.length ? scene.zones : items.length ? items : ["daily items", "occasional items", "extras"]).slice(0,4);
   const plan = {};
   plan.kick = scene ? "Your plan · from your photo" : "Your plan · from your answers";
   plan.title = makeTitle(zones, a, scene);
   plan.summary = scene && scene.summary ? scene.summary :
     "Built from your answers for a shelf shared by " + HH[a.household] + ".";
   if(scene && scene.quality === "low") plan.summary += " Your photo was a bit unclear, so this plan stays more general than usual; a sharper photo gets sharper zones.";
-  plan.steps = makeSteps(zones, a, scene);
+  plan.zoneEntries = zoneEntries(zones, scene);
+  plan.mapGroups = zoneGroups(plan.zoneEntries, scene?.shelfCount ?? 0);
+  plan.mapInventory = items;
+  plan.mapNote = scene?.shelfCount ? 'Illustration, not an after photo. Matches the shelf count you checked; item sizes and quantities are not shown.' : 'Grouping guide, not an after photo. Shelf count was not confirmed.';
+  plan.steps = makeSteps(zones, a, scene, plan.zoneEntries);
   plan.rule = makeRule(a, scene);
   plan.tiers = makeTiers(items, a, scene);
   plan.budget = a.budget;
@@ -340,12 +456,87 @@ function buildAndShow(scene){
   $("s3").style.display="block";
   $("s3").scrollIntoView({behavior:"smooth"});
 }
-function guessZones(items){
-  const z = items.slice(0,4).map(i=>i.toLowerCase());
-  const pad = ["everyday items","back-stock","breakfast things","baking supplies"];
-  while(z.length<4){ const p = pad[z.length]; if(!z.includes(p)) z.push(p); else z.push("miscellaneous"); }
-  return z;
+/* ===== confirm what the AI spotted (before the plan) ===== */
+let confirmScene = null;
+function showConfirm(scene){
+  confirmScene = JSON.parse(JSON.stringify(scene));
+  for(const k of ['items','zones','placement']){
+    const clean=Array.isArray(confirmScene[k])?confirmScene[k].slice(0,k==='items'?8:4).map(x=>typeof x==='string'?x.trim().slice(0,k==='placement'?80:30):''):[];
+    confirmScene[k]=k==='placement'?clean:clean.filter(Boolean);
+  }
+  if(scene.quality === "low" && scene !== lastScene && !scene.corrected){
+    confirmScene.items = []; confirmScene.zones = []; confirmScene.placement = []; confirmScene.shelfCount = 0; confirmScene.slots = {};
+    confirmScene.reuse = ""; confirmScene.summary = ""; confirmScene.scene = "other";
+  }
+  if(!confirmScene.corrected){
+    confirmScene.shelfCount=0;
+    confirmScene.slots={};
+    confirmScene.shelfSuggestion=confirmScene.quality==='clear' && Number.isInteger(confirmScene.shelf_count) && confirmScene.shelf_count>=1 && confirmScene.shelf_count<=8 ? confirmScene.shelf_count : 0;
+  }
+  renderConfirm();
+  $("s2b").style.display = "block";
+  $("s2b").scrollIntoView({behavior:"smooth"});
 }
+function chipEditList(el, arr){
+  el.innerHTML = "";
+  arr.forEach((t,i)=>{
+    const c = document.createElement("span");
+    c.className = "chip";
+    c.textContent = t + " ×";
+    c.addEventListener("click", ()=>{ if(el.id === "cf-items"){ confirmScene.zones = []; confirmScene.summary = ""; confirmScene.reuse = ""; } confirmScene.placement = []; confirmScene.zone_slots = []; confirmScene.slots = {}; arr.splice(i,1); renderConfirm(); });
+    el.appendChild(c);
+  });
+}
+function renderConfirm(){
+  if(!confirmScene) return;
+  const bq = $("cf-blurq");
+  $("cf-photo").hidden = !photoData;
+  if(photoData)$("cf-photo").src = photoData; else $("cf-photo").removeAttribute("src");
+  if(confirmScene.quality === "low"){
+    bq.textContent = "Your photo is a bit unclear, so one quick question instead of guessing: what are the main things on this shelf? Fix the list below so your plan is built on the truth.";
+    bq.style.display = "block";
+  } else { bq.style.display = "none"; }
+  chipEditList($("cf-items"), confirmScene.items);
+  chipEditList($("cf-zones"), confirmScene.zones);
+  $("cf-shelves").value = String(confirmScene.shelfCount || '');
+  $("cf-shelves-help").textContent = (confirmScene.shelfSuggestion?'Suggested count: '+confirmScene.shelfSuggestion+'. Check it against the photo before selecting. ':'Check the original photo. ')+'Leave this blank if the view is unclear or there are no shelves.';
+  const slotBox=$("cf-slots");slotBox.replaceChildren();
+  if(confirmScene.shelfCount){const hint=document.createElement('p');hint.textContent='Check where each group should go. Change any suggested position that does not fit.';slotBox.append(hint);hint.style.gridColumn='1 / -1';}
+  if(confirmScene.shelfCount){
+    const zones = (confirmScene.zones.length ? confirmScene.zones : confirmScene.items).slice(0,4);
+    zones.forEach((z,i)=>{
+      const label=document.createElement('label'),sel=document.createElement('select');label.append(document.createTextNode(cap(z)));
+      sel.append(new Option('No position checked',''));
+      for(let n=1;n<=confirmScene.shelfCount;n++){
+        for(const side of ['','left','right','front','back'])sel.append(new Option('Shelf '+n+(n===1?' (top)':'')+(side?' · '+side:''),n+'|'+side));
+      }
+      sel.value=confirmScene.slots?.[i]||'';sel.addEventListener('change',()=>{(confirmScene.slots ||= {})[i]=sel.value;});
+      label.append(sel);slotBox.append(label);
+    });
+  }
+}
+function cfAdd(inputId, arr, max){
+  const inp = $(inputId);
+  const v = inp.value.trim().slice(0,30);
+  if(v && arr.length < max && !arr.some(x=>x.toLowerCase()===v.toLowerCase())){
+    if(inputId === "cf-add-item"){ confirmScene.zones = []; confirmScene.summary = ""; confirmScene.reuse = ""; }
+    confirmScene.placement = []; confirmScene.zone_slots = []; confirmScene.slots = {}; arr.push(v);
+  }
+  inp.value = "";
+  renderConfirm();
+}
+$("cf-add-item-btn").addEventListener("click", ()=>cfAdd("cf-add-item", confirmScene.items, 8));
+$("cf-add-zone-btn").addEventListener("click", ()=>cfAdd("cf-add-zone", confirmScene.zones, 4));
+$("cf-add-item").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); cfAdd("cf-add-item", confirmScene.items, 8); } });
+$("cf-add-zone").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); cfAdd("cf-add-zone", confirmScene.zones, 4); } });
+$("cf-shelves").addEventListener('change',e=>{if(confirmScene){confirmScene.shelfCount=Number(e.target.value)||0;confirmScene.slots={};
+  if(confirmScene.shelfCount && confirmScene.shelfCount===confirmScene.shelfSuggestion && Array.isArray(confirmScene.zone_slots)){
+    confirmScene.zone_slots.slice(0,4).forEach((z,i)=>{
+      if(Number.isInteger(z?.shelf)&&z.shelf>0&&z.shelf<=confirmScene.shelfCount&&['','left','right','front','back'].includes(z.side))confirmScene.slots[i]=z.shelf+'|'+z.side;
+    });
+  }
+  renderConfirm();}});
+$("cf-go").addEventListener("click", ()=>{ ev("plan_confirmed"); confirmScene.corrected = true; buildAndShow(confirmScene); });
 function makeTitle(zones, a, scene){
   const n = zones.length;
   const zword = n + " zone" + (n>1?"s":"");
@@ -357,7 +548,7 @@ function makeTitle(zones, a, scene){
 }
 const SCENES = ["pantry","kitchen","bathroom","closet","bedroom","living","laundry","office","garage","other"];
 function sceneOf(scene){ return scene && SCENES.includes(scene.scene) ? scene.scene : "pantry"; }
-function makeSteps(zones, a, scene){
+function makeSteps(zones, a, scene, entries){
   const sc = sceneOf(scene);
   const clutter = scene && scene.clutter ? scene.clutter : "medium";
   const S1 = {
@@ -378,12 +569,12 @@ function makeSteps(zones, a, scene){
   let s3 = "Put it back by zone";
   if(scene && scene.reuse) s3 += ", reusing what you already have: " + String(scene.reuse).replace(/\.$/,"");
   s3 += ". ";
-  const plc = scene && Array.isArray(scene.placement) ? scene.placement.filter(p=>p && String(p).trim()).slice(0, zones.length) : [];
-  if(plc.length >= 2) s3 += plc.map(p=>cap(String(p).trim().replace(/\.$/,""))).join(". ") + ". ";
-  if(a.household==="family" && ["pantry","kitchen","living","bedroom","laundry","closet"].includes(sc)) s3 += "Things the kids use go on the lowest level where small hands can reach, everyday things at eye level, rarely used items up top or in the back.";
-  else if(sc==="office") s3 += "Everyday tools within arm's reach; everything else goes in a drawer or bin, one zone each.";
-  else if(sc==="garage") s3 += "Everyday gear at waist height near the door; seasonal and rarely used items higher up or deeper in.";
-  else if(plc.length < 2) s3 += "Everyday things at eye level, back-stock and rarely used items up top or in the back.";
+  const plc = entries.map(z=>z.placement).filter(Boolean);
+  if(plc.length) s3 += plc.map(p=>cap(String(p).trim().replace(/\.$/,""))).join(". ") + ". ";
+  if(!plc.length && a.household==="family" && ["pantry","kitchen","living","bedroom","laundry","closet"].includes(sc)) s3 += "Things the kids use go on the lowest level where small hands can reach, everyday things at eye level, rarely used items up top or in the back.";
+  else if(!plc.length && sc==="office") s3 += "Everyday tools within arm's reach; everything else goes in a drawer or bin, one zone each.";
+  else if(!plc.length && sc==="garage") s3 += "Everyday gear at waist height near the door; seasonal and rarely used items higher up or deeper in.";
+  else if(!plc.length) s3 += "Everyday things at eye level, back-stock and rarely used items up top or in the back.";
   const s4map = {
     pantry: "If you spot sealed, unexpired food nobody in the house eats, fill one box with it. Lid on, box by the door, done.",
     kitchen: "If you spot sealed, unexpired food nobody in the house eats, fill one box with it. Lid on, box by the door, done.",
@@ -471,17 +662,123 @@ function makeTiers(items, a, scene){
 }
 function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 
+/* Draw from the same confirmed data as Step 3. Never infer a shelf position. */
+function zoneEntries(zones,scene){
+  const raw = scene && Array.isArray(scene.placement) && scene.placement.length === zones.length && scene.zones.length === zones.length ? scene.placement : [];
+  return zones.map((z,i) => {
+    const [n,side]=String(scene?.slots?.[i]||'').split('|');
+    const level=Number(n)||0, checked=Boolean(scene?.shelfCount && level && level<=scene.shelfCount);
+    return {name:cap(z),level:checked?level:0,side:checked?side:'', placement:checked?(cap(z)+': shelf '+level+' from the top'+(side?', '+side:'')):typeof raw[i]==='string'?cap(raw[i].trim()):''};
+  });
+}
+function zoneGroups(entries,count){
+  const side=z=>z.side==='left'?-1:z.side==='right'?1:0;
+  const groups=Array.from({length:count},(_,i)=>({id:String(i+1),label:'Shelf '+(i+1)+(i===0?' · Top':i+1===count?' · Bottom':''), entries:entries.filter(e=>e.level===i+1).sort((a,b)=>side(a)-side(b))}));
+  const other=entries.filter(e=>!e.level);
+  if(other.length)groups.push({id:'none',label:count?'No shelf position checked':'Group together',entries:other});
+  return groups;
+}
+function zoneFigure(plan, download){
+  const f=document.createElement('figure');f.className='zone-figure';
+  const simple=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e;};
+  f.append(simple('div','zm-overline','20-minute plan · Zone map'),simple('h4','','Where things go'),simple('p','zm-note',plan.mapNote));
+  const board=simple('div','zm-board','');
+  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v4H4zm1 4v9h14v-9M10 13h4"/></svg>';
+  for(const group of plan.mapGroups){
+    const row=simple('div','zm-band'+(group.id==='none'?' unplaced':''),'');
+    const split=group.entries.length===2 && group.entries[0].side==='left' && group.entries[1].side==='right';
+    const tiles=simple('ul','zm-tiles'+(split?' zm-split':''),'');
+    for(const z of group.entries){
+      const tile=simple('li','zm-tile',''), mark=simple('span','zm-mark',''), text=simple('div','','');
+      mark.innerHTML=icon; text.append(simple('strong','zm-name',z.name));
+      if(z.level && z.side) text.append(simple('span','zm-side',z.side));
+      else if(z.placement&&!z.level) text.append(simple('span','zm-placement',z.placement));
+      tile.append(mark,text); tiles.append(tile);
+    }
+    row.append(simple('div','zm-level',group.label),tiles);board.append(row);
+  }
+  f.append(board);
+  if(plan.mapInventory.length)f.append(simple('p','zm-stock','Checked inventory: '+plan.mapInventory.join(' · ')));
+  if(download){const a=simple('a','zm-down','Save zone map as an image');a.download='my-organizing-zone-map.png';a.hidden=true; f.append(a); renderZoneImage(plan,a).catch(()=>{});}
+  return f;
+}
+async function renderZoneImage(plan,a){
+  await document.fonts.ready;
+  const cv=document.createElement('canvas');cv.width=840;
+  const ctx=cv.getContext('2d'), W=cv.width, M=44, body=W-2*M;
+  const wrap=(s,max)=>{
+    const out=[];let line='';for(const word of s.split(/\s+/)){let value=line?line+' '+word:word;
+      if(line&&ctx.measureText(value).width>max){out.push(line);value=word;}
+      let part='';for(const char of value){if(part&&ctx.measureText(part+char).width>max){out.push(part);part='';}part+=char;}line=part;
+    }if(line)out.push(line);return out;
+  };
+  const font={note:"28px 'DM Sans', Arial, sans-serif",name:"700 34px 'DM Sans', Arial, sans-serif",placement:"29px 'DM Sans', Arial, sans-serif"};
+  ctx.font=font.note; const note=wrap(plan.mapNote,body);
+  const groups=plan.mapGroups.map(group=>{
+    const split=group.entries.length===2 && group.entries[0].side==='left' && group.entries[1].side==='right';
+    const width=split?(body-33)/2:body-24;
+    const entries=group.entries.map(z=>{
+      ctx.font=font.name;const title=wrap(z.name,width-85);
+      ctx.font=font.placement;const location=wrap(z.level ? cap(z.side||'') : z.placement,width-85);
+      return {title,location,h:Math.max(64,title.length*40+location.length*37+22)};
+    });
+    const stack=split ? Math.max(...entries.map(e=>e.h))+7:entries.reduce((h,z)=>h+z.h+7,0);
+    return {...group,entries,split,width,h:Math.max(82,63+stack)};
+  });
+  const boardY=179+note.length*37;
+  ctx.font=font.note;const stock=plan.mapInventory.length?wrap('Checked inventory: '+plan.mapInventory.join(' · '),body):[];
+  cv.height=boardY+groups.reduce((h,g)=>h+g.h+13,0)+92+stock.length*37;
+  const box=(x,y,w,h,r,fill)=>{ctx.fillStyle=fill;roundRect(ctx,x,y,w,h,r);ctx.fill();};
+  const text=(f,color,s,x,y)=>{ctx.font=f;ctx.fillStyle=color;ctx.fillText(s,x,y);};
+  ctx.fillStyle='#f8f1e4';ctx.fillRect(0,0,W,cv.height);
+  text("700 26px Fraunces, Georgia, serif",'#1f4b44','Label & Organize',M,49);
+  text("700 20px 'DM Sans', Arial, sans-serif",'#8c442b','20-MINUTE PLAN · ZONE MAP',M,88);
+  text("600 55px Fraunces, Georgia, serif",'#1f4b44','Where things go',M,145);
+  note.forEach((s,i)=>text(font.note,'#4c5f55',s,M,185+i*37));
+  let y=boardY;
+  for(const g of groups){
+    box(M,y,body,g.h,13,g.id==='none'?'#eee8dc':'#bba27e');
+    box(M,y,body,g.h-(g.id==='none'?0:7),13,g.id==='none'?'#eee8dc':'#ebdfcc');
+    text("700 22px 'DM Sans', Arial, sans-serif",'#4d453a',g.label.toUpperCase(),M+17,y+31);
+    let row=y+44;
+    if(!g.entries.length)text("24px DM Sans, Arial, sans-serif",'#5b5348','No zone assigned',M+17,y+57);
+    for(const [i,z] of g.entries.entries()){
+      const x=M+12+(g.split?i*(g.width+9):0);
+      box(x,row,g.width,g.split?Math.max(...g.entries.map(e=>e.h)):z.h,10,'#fdfaf3');
+      box(x+13,row+10,41,41,8,i%2?'#f8e7da':'#e3eee5');
+      ctx.strokeStyle=i%2?'#8a442c':'#25574b';ctx.lineWidth=2.3;
+      ctx.strokeRect(x+22,row+22,23,6);ctx.strokeRect(x+24,row+28,19,13);
+      ctx.beginPath();ctx.moveTo(x+30,row+33);ctx.lineTo(x+38,row+33);ctx.stroke();
+      z.title.forEach((s,k)=>text(font.name,'#1f4b44',s,x+69,row+38+k*40));
+      z.location.forEach((s,k)=>text(font.placement,'#45544d',s,x+69,row+35+z.title.length*40+k*37));
+      if(!g.split)row+=z.h+7;
+    }y+=g.h+13;
+  }
+  stock.forEach((s,i)=>text(font.note,'#4c5f55',s,M,y+29+i*37));
+  text("700 24px 'DM Sans', Arial, sans-serif",'#1f4b44','labelandorganize.github.io/pantry-plan.html',M,cv.height-38);
+  a.href=cv.toDataURL('image/png');a.hidden=false;
+}
+
 /* ===== render result ===== */
+function escapeText(value){ return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
 function renderPlan(plan, scene){
   $("p-kick").textContent = plan.kick;
   $("p-title").textContent = plan.title;
-  if(photoData){ $("p-img").src = photoData; $("p-photorow").style.display="flex"; }
+  if(scene && photoData){ $("p-img").src = photoData; } else { $("p-img").removeAttribute("src"); }
+  $("p-img").hidden = !(scene && photoData);
+  $("p-photorow").style.display="flex";
+  $("p-source-label").hidden = !(scene && photoData);
+  $("p-compare").classList.toggle('zm-photo-compare',Boolean(scene&&photoData));
   $("p-summary").textContent = plan.summary;
-  $("p-steps").innerHTML = plan.steps.map(s=>'<div class="zone"><span class="m">'+s.m+'</span><p>'+s.t+'</p></div>').join("");
+  $("p-zonemap").replaceChildren(zoneFigure(plan,true));
+  $("p-steps").innerHTML = plan.steps.map(s=>'<div class="zone"><span class="m">'+s.m+'</span><p>'+escapeText(s.t)+'</p></div>').join("");
+  $("adjust").hidden=!confirmScene;
   $("p-rule").innerHTML = plan.rule;
   $("tiers-h").textContent = plan.budget === "free" ? "No shopping needed for this plan" : "Optional: buy only if you want to";
   $("p-tiers").innerHTML = plan.tiers.map(t=>'<div class="tier '+t.c+'"><div class="t">'+t.t+'</div><p>'+t.p+'</p></div>').join("");
 }
+$("adjust").addEventListener("click",()=>{if(confirmScene)showConfirm(confirmScene);});
 $("again").addEventListener("click", ()=>{ window.scrollTo({top:0,behavior:"smooth"}); });
 
 /* ===== Pinterest: pin the tool page (image must be hosted) ===== */
@@ -530,7 +827,7 @@ async function renderCard(plan, scene){
   layoutLines(ctx, plan.title, W-2*M).slice(0,2).forEach(l=>{ y += 62; ctx.fillText(l, M, y); });
   y += 26;
   const ph = 340;
-  if(photoData){
+  if(scene && photoData){
     await drawCover(ctx, photoData, M, y, W-2*M, ph, 18);
     y += ph + 34;
   } else { y += 6; }
